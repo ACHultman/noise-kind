@@ -1,0 +1,584 @@
+{
+ "int8": {
+  "fixture:white-noise-48k": {
+   "sample_rate": 48000,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.985100612798395,
+   "probabilities": {
+    "construction": 0.0009563087866640099,
+    "music": 0.0034492397438659252,
+    "traffic": 0.002754176584369936,
+    "dog": 0.002129935629883696,
+    "voices": 0.0009578320532944128,
+    "alarm": 0.002787090426569302,
+    "aircraft": 0.001864803976957843,
+    "other": 0.985100612798395
+   },
+   "windows": 2
+  },
+  "fixture:chirp-44k1": {
+   "sample_rate": 44100,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.9701846190610283,
+   "probabilities": {
+    "construction": 0.011483373457679642,
+    "music": 0.014117309592709622,
+    "traffic": 4.9296109047725504e-05,
+    "dog": 0.0006293955041400088,
+    "voices": 3.6554347750665486e-05,
+    "alarm": 0.0027006430019708757,
+    "aircraft": 0.0007988089256730762,
+    "other": 0.9701846190610283
+   },
+   "windows": 2
+  },
+  "fixture:bass-plus-hiss-16k": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.8036212201773423,
+   "probabilities": {
+    "construction": 0.07740989142816031,
+    "music": 0.8036212201773423,
+    "traffic": 8.810459188759796e-05,
+    "dog": 0.0004675653794277916,
+    "voices": 0.00039393577843243065,
+    "alarm": 0.0003470032932003199,
+    "aircraft": 4.508884131281803e-05,
+    "other": 0.11762719051023647
+   },
+   "windows": 3
+  },
+  "fixture:clicks-22k05": {
+   "sample_rate": 22050,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.7783259620068541,
+   "probabilities": {
+    "construction": 0.08788970913889338,
+    "music": 0.11148996876221358,
+    "traffic": 0.0016750280805548374,
+    "dog": 0.002774541501376569,
+    "voices": 0.0006721348864120221,
+    "alarm": 0.0014453952417343707,
+    "aircraft": 0.015727260381961053,
+    "other": 0.7783259620068541
+   },
+   "windows": 2
+  },
+  "fixture:short-tone-tiled-48k": {
+   "sample_rate": 48000,
+   "label": "not_sure",
+   "best": "music",
+   "confidence": 0.41669594030237844,
+   "probabilities": {
+    "construction": 0.0034367380486840285,
+    "music": 0.41669594030237844,
+    "traffic": 0.013535726195014579,
+    "dog": 0.00043968722971827356,
+    "voices": 0.00040358534905058757,
+    "alarm": 0.2099673383884709,
+    "aircraft": 0.004443977088605893,
+    "other": 0.35107700739807735
+   },
+   "windows": 1
+  },
+  "fixture:clipped-96k": {
+   "sample_rate": 96000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.8253426715251104,
+   "probabilities": {
+    "construction": 0.001826099737773325,
+    "music": 0.8253426715251104,
+    "traffic": 0.0007369257093828533,
+    "dog": 0.0006499380651909376,
+    "voices": 0.00043882483866607873,
+    "alarm": 0.0012321805707954775,
+    "aircraft": 0.0005224082954147479,
+    "other": 0.1692509512576661
+   },
+   "windows": 2
+  },
+  "fixture:telephone-8k": {
+   "sample_rate": 8000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.9641544592996738,
+   "probabilities": {
+    "construction": 0.0011834401091341974,
+    "music": 0.9641544592996738,
+    "traffic": 0.0018532341814984708,
+    "dog": 0.0002495132815174824,
+    "voices": 0.0030369608315504544,
+    "alarm": 0.013314549280604182,
+    "aircraft": 0.0004022568559536046,
+    "other": 0.0158055861600679
+   },
+   "windows": 2
+  },
+  "fixture:quiet-long-32k": {
+   "sample_rate": 32000,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.991882397777153,
+   "probabilities": {
+    "construction": 0.0002179194395811185,
+    "music": 0.006591536403984965,
+    "traffic": 0.0005549991248945474,
+    "dog": 0.00034914644860113,
+    "voices": 9.886280878672558e-05,
+    "alarm": 9.373915717038816e-05,
+    "aircraft": 0.0002113988398281967,
+    "other": 0.991882397777153
+   },
+   "windows": 6
+  },
+  "fixture:silence-48k": {
+   "sample_rate": 48000,
+   "label": "silence",
+   "best": null,
+   "confidence": 0.0,
+   "probabilities": {
+    "construction": 0.0,
+    "music": 0.0,
+    "traffic": 0.0,
+    "dog": 0.0,
+    "voices": 0.0,
+    "alarm": 0.0,
+    "aircraft": 0.0,
+    "other": 0.0
+   },
+   "windows": 0
+  },
+  "fixture:event-then-digital-silence-44k1": {
+   "sample_rate": 44100,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.7262156656244199,
+   "probabilities": {
+    "construction": 0.0029190786487363,
+    "music": 0.23074840849917197,
+    "traffic": 0.0011300916620274725,
+    "dog": 0.0076619483482769524,
+    "voices": 0.0016812907252783138,
+    "alarm": 0.02778187358174617,
+    "aircraft": 0.001861642910343104,
+    "other": 0.7262156656244199
+   },
+   "windows": 2
+  },
+  "clip:construction": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.820962273295536,
+   "probabilities": {
+    "construction": 0.0489367300783031,
+    "music": 0.820962273295536,
+    "traffic": 0.04658457052100773,
+    "dog": 0.003840619212808704,
+    "voices": 0.0002929628331490385,
+    "alarm": 0.0033393856027296594,
+    "aircraft": 0.00038702048943454635,
+    "other": 0.07565643796703123
+   },
+   "windows": 2
+  },
+  "clip:music": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.9796864273957476,
+   "probabilities": {
+    "construction": 0.002445322105574764,
+    "music": 0.9796864273957476,
+    "traffic": 0.0009707795795249255,
+    "dog": 0.0007135936056082312,
+    "voices": 0.005843570557595486,
+    "alarm": 0.009232705974591433,
+    "aircraft": 0.0009417581781398898,
+    "other": 0.00016584260321756198
+   },
+   "windows": 4
+  },
+  "clip:traffic": {
+   "sample_rate": 16000,
+   "label": "traffic",
+   "best": "traffic",
+   "confidence": 0.5822088642400229,
+   "probabilities": {
+    "construction": 0.002960530867377747,
+    "music": 0.00031753565064512087,
+    "traffic": 0.5822088642400229,
+    "dog": 0.0019511927477519457,
+    "voices": 0.018245422917675395,
+    "alarm": 0.0008912531630883434,
+    "aircraft": 0.00043219591565091557,
+    "other": 0.3929930044977875
+   },
+   "windows": 4
+  },
+  "clip:dog": {
+   "sample_rate": 16000,
+   "label": "dog",
+   "best": "dog",
+   "confidence": 0.78666429221945,
+   "probabilities": {
+    "construction": 0.00016214840858159223,
+    "music": 0.00680963112900488,
+    "traffic": 0.00021437994681408392,
+    "dog": 0.78666429221945,
+    "voices": 0.003620393861971986,
+    "alarm": 0.007678471201151561,
+    "aircraft": 0.0008705758285410741,
+    "other": 0.19398010740448482
+   },
+   "windows": 3
+  },
+  "clip:voices": {
+   "sample_rate": 16000,
+   "label": "voices",
+   "best": "voices",
+   "confidence": 0.9101385286658964,
+   "probabilities": {
+    "construction": 0.002037798716340205,
+    "music": 0.0035702384953900145,
+    "traffic": 0.0002219817714808485,
+    "dog": 0.00012260276175096472,
+    "voices": 0.9101385286658964,
+    "alarm": 0.0007976044714385554,
+    "aircraft": 3.290151043024819e-05,
+    "other": 0.0830783436072727
+   },
+   "windows": 4
+  },
+  "clip:alarm": {
+   "sample_rate": 16000,
+   "label": "alarm",
+   "best": "alarm",
+   "confidence": 0.5272142579529157,
+   "probabilities": {
+    "construction": 0.00011025546442769959,
+    "music": 0.28166367148979043,
+    "traffic": 0.023847441559103538,
+    "dog": 0.0008216378396376034,
+    "voices": 0.006458479611059428,
+    "alarm": 0.5272142579529157,
+    "aircraft": 0.0011369617696912124,
+    "other": 0.15874729431337442
+   },
+   "windows": 4
+  },
+  "clip:aircraft": {
+   "sample_rate": 16000,
+   "label": "not_sure",
+   "best": "other",
+   "confidence": 0.4524388032019532,
+   "probabilities": {
+    "construction": 0.0012100231421518458,
+    "music": 0.004801300993236655,
+    "traffic": 0.26580353575571763,
+    "dog": 0.004557565894744546,
+    "voices": 0.01695299175799102,
+    "alarm": 0.0012265878372393416,
+    "aircraft": 0.25300919141696576,
+    "other": 0.4524388032019532
+   },
+   "windows": 4
+  }
+ },
+ "fp32": {
+  "fixture:white-noise-48k": {
+   "sample_rate": 48000,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.9822745778152367,
+   "probabilities": {
+    "construction": 0.0009484756374656168,
+    "music": 0.00407060715520345,
+    "traffic": 0.0035874377029385344,
+    "dog": 0.0021735213693354952,
+    "voices": 0.0010473578745568064,
+    "alarm": 0.003819659613587701,
+    "aircraft": 0.0020783628316756123,
+    "other": 0.9822745778152367
+   },
+   "windows": 2
+  },
+  "fixture:chirp-44k1": {
+   "sample_rate": 44100,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.9433234280505106,
+   "probabilities": {
+    "construction": 0.021695997422830276,
+    "music": 0.031098131831241514,
+    "traffic": 6.318836794535686e-05,
+    "dog": 0.0006917744622626332,
+    "voices": 3.4930467904281455e-05,
+    "alarm": 0.0022210283693632118,
+    "aircraft": 0.0008715210279420956,
+    "other": 0.9433234280505106
+   },
+   "windows": 2
+  },
+  "fixture:bass-plus-hiss-16k": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.7953041018429386,
+   "probabilities": {
+    "construction": 0.08462374916905817,
+    "music": 0.7953041018429386,
+    "traffic": 7.81976953540754e-05,
+    "dog": 0.00042679881216618466,
+    "voices": 0.0003852936422928264,
+    "alarm": 0.00031525486368651586,
+    "aircraft": 3.738262298993774e-05,
+    "other": 0.1188292213515138
+   },
+   "windows": 3
+  },
+  "fixture:clicks-22k05": {
+   "sample_rate": 22050,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.8164143491555319,
+   "probabilities": {
+    "construction": 0.07013612340558832,
+    "music": 0.09300219855325173,
+    "traffic": 0.001599724482644638,
+    "dog": 0.0024907726898109944,
+    "voices": 0.000658197689101367,
+    "alarm": 0.0013261597644304895,
+    "aircraft": 0.01437247425964061,
+    "other": 0.8164143491555319
+   },
+   "windows": 2
+  },
+  "fixture:short-tone-tiled-48k": {
+   "sample_rate": 48000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.5100152217965606,
+   "probabilities": {
+    "construction": 0.003247507572234226,
+    "music": 0.5100152217965606,
+    "traffic": 0.01523057691339531,
+    "dog": 0.00047368395972767155,
+    "voices": 0.00028237877096287233,
+    "alarm": 0.14379103593846565,
+    "aircraft": 0.0045460724088141075,
+    "other": 0.3224135226398396
+   },
+   "windows": 1
+  },
+  "fixture:clipped-96k": {
+   "sample_rate": 96000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.827910454550563,
+   "probabilities": {
+    "construction": 0.001378757739666246,
+    "music": 0.827910454550563,
+    "traffic": 0.0006916382788108686,
+    "dog": 0.0006087271925617459,
+    "voices": 0.0004137144093879499,
+    "alarm": 0.001175937889387233,
+    "aircraft": 0.0004781403068919694,
+    "other": 0.167342629632731
+   },
+   "windows": 2
+  },
+  "fixture:telephone-8k": {
+   "sample_rate": 8000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.9654927641164824,
+   "probabilities": {
+    "construction": 0.00121600089156697,
+    "music": 0.9654927641164824,
+    "traffic": 0.00159505552863074,
+    "dog": 0.00022213364868254302,
+    "voices": 0.0031932558342106033,
+    "alarm": 0.009315274434365455,
+    "aircraft": 0.00032891273588087224,
+    "other": 0.01863660281018027
+   },
+   "windows": 2
+  },
+  "fixture:quiet-long-32k": {
+   "sample_rate": 32000,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.992937024040173,
+   "probabilities": {
+    "construction": 0.00016809125829226015,
+    "music": 0.00576176650322652,
+    "traffic": 0.00044668349333252047,
+    "dog": 0.0003028903183650429,
+    "voices": 8.823660405599258e-05,
+    "alarm": 9.33085159169184e-05,
+    "aircraft": 0.0002019992666378379,
+    "other": 0.992937024040173
+   },
+   "windows": 6
+  },
+  "fixture:silence-48k": {
+   "sample_rate": 48000,
+   "label": "silence",
+   "best": null,
+   "confidence": 0.0,
+   "probabilities": {
+    "construction": 0.0,
+    "music": 0.0,
+    "traffic": 0.0,
+    "dog": 0.0,
+    "voices": 0.0,
+    "alarm": 0.0,
+    "aircraft": 0.0,
+    "other": 0.0
+   },
+   "windows": 0
+  },
+  "fixture:event-then-digital-silence-44k1": {
+   "sample_rate": 44100,
+   "label": "other",
+   "best": "other",
+   "confidence": 0.7335385615028965,
+   "probabilities": {
+    "construction": 0.0028424731051959404,
+    "music": 0.2287663798075438,
+    "traffic": 0.0012316029472308335,
+    "dog": 0.00640721682606403,
+    "voices": 0.0013566354113704584,
+    "alarm": 0.024091278504644015,
+    "aircraft": 0.0017658518950544497,
+    "other": 0.7335385615028965
+   },
+   "windows": 2
+  },
+  "clip:construction": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.8383588323428053,
+   "probabilities": {
+    "construction": 0.04384288938371958,
+    "music": 0.8383588323428053,
+    "traffic": 0.04267608198896821,
+    "dog": 0.003210517738612838,
+    "voices": 0.0003394697261067203,
+    "alarm": 0.0039725870766036085,
+    "aircraft": 0.0003846955894929889,
+    "other": 0.06721492615369079
+   },
+   "windows": 2
+  },
+  "clip:music": {
+   "sample_rate": 16000,
+   "label": "music",
+   "best": "music",
+   "confidence": 0.9837591924159703,
+   "probabilities": {
+    "construction": 0.0021726625129300484,
+    "music": 0.9837591924159703,
+    "traffic": 0.0008870032627347383,
+    "dog": 0.0006199910968451673,
+    "voices": 0.0048602254712863426,
+    "alarm": 0.006721257465899135,
+    "aircraft": 0.0008360966059743012,
+    "other": 0.00014357116835995168
+   },
+   "windows": 4
+  },
+  "clip:traffic": {
+   "sample_rate": 16000,
+   "label": "traffic",
+   "best": "traffic",
+   "confidence": 0.5908654738897089,
+   "probabilities": {
+    "construction": 0.0022153228134425894,
+    "music": 0.0002587647331735397,
+    "traffic": 0.5908654738897089,
+    "dog": 0.0019140618049034263,
+    "voices": 0.01860058698935171,
+    "alarm": 0.0010661180652159995,
+    "aircraft": 0.00039589666063827907,
+    "other": 0.38468377504356566
+   },
+   "windows": 4
+  },
+  "clip:dog": {
+   "sample_rate": 16000,
+   "label": "dog",
+   "best": "dog",
+   "confidence": 0.7853605872581988,
+   "probabilities": {
+    "construction": 0.00017051018612163687,
+    "music": 0.006939934972565961,
+    "traffic": 0.00022614916717161423,
+    "dog": 0.7853605872581988,
+    "voices": 0.003483864868331726,
+    "alarm": 0.007119359626981691,
+    "aircraft": 0.0009509212224996657,
+    "other": 0.19574867269812887
+   },
+   "windows": 3
+  },
+  "clip:voices": {
+   "sample_rate": 16000,
+   "label": "voices",
+   "best": "voices",
+   "confidence": 0.9153834272181333,
+   "probabilities": {
+    "construction": 0.00143696389605574,
+    "music": 0.003409652953621785,
+    "traffic": 0.00016692219329815733,
+    "dog": 7.694340892155978e-05,
+    "voices": 0.9153834272181333,
+    "alarm": 0.0008179776631347654,
+    "aircraft": 3.016924420004603e-05,
+    "other": 0.07867794342263457
+   },
+   "windows": 4
+  },
+  "clip:alarm": {
+   "sample_rate": 16000,
+   "label": "alarm",
+   "best": "alarm",
+   "confidence": 0.5214525231403453,
+   "probabilities": {
+    "construction": 0.00010101394163055612,
+    "music": 0.27129414807688373,
+    "traffic": 0.022368851354143484,
+    "dog": 0.0006366528293363561,
+    "voices": 0.0060955042694150665,
+    "alarm": 0.5214525231403453,
+    "aircraft": 0.0010335190446291397,
+    "other": 0.1770177873436163
+   },
+   "windows": 4
+  },
+  "clip:aircraft": {
+   "sample_rate": 16000,
+   "label": "not_sure",
+   "best": "other",
+   "confidence": 0.4454927768217634,
+   "probabilities": {
+    "construction": 0.0009924814101317653,
+    "music": 0.0028031107056679175,
+    "traffic": 0.22925316610052626,
+    "dog": 0.004156327366631782,
+    "voices": 0.010467706483804387,
+    "alarm": 0.0011634279663332208,
+    "aircraft": 0.3056710031451413,
+    "other": 0.4454927768217634
+   },
+   "windows": 4
+  }
+ }
+}

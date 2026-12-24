@@ -1,0 +1,19 @@
+# Dataset audio, feature caches and training runs never go in git.
+data/raw/
+*.wav
+*.ogg
+*.flac
+*.mp3
+!web/clips/*.wav
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+web/vendor/
+test-results/
+playwright-report/
+.DS_Store

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "white-noise-48k",
+    "sample_rate": 48000,
+    "samples": 105600,
+    "resampled": 35200,
+    "windows": 2,
+    "all_silent": false
+  },
+  {
+    "name": "chirp-44k1",
+    "sample_rate": 44100,
+    "samples": 110250,
+    "resampled": 40000,
+    "windows": 2,
+    "all_silent": false
+  },
+  {
+    "name": "bass-plus-hiss-16k",
+    "sample_rate": 16000,
+    "samples": 52800,
+    "resampled": 52800,
+    "windows": 3,
+    "all_silent": false
+  },
+  {
+    "name": "clicks-22k05",
+    "sample_rate": 22050,
+    "samples": 44100,
+    "resampled": 32000,
+    "windows": 2,
+    "all_silent": false
+  },
+  {
+    "name": "short-tone-tiled-48k",
+    "sample_rate": 48000,
+    "samples": 19200,
+    "resampled": 6400,
+    "windows": 1,
+    "all_silent": false
+  },
+  {
+    "name": "clipped-96k",
+    "sample_rate": 96000,
+    "samples": 201600,
+    "resampled": 33600,
+    "windows": 2,
+    "all_silent": false
+  },
+  {
+    "name": "telephone-8k",
+    "sample_rate": 8000,
+    "samples": 19200,
+    "resampled": 38400,
+    "windows": 2,
+    "all_silent": false
+  },
+  {
+    "name": "quiet-long-32k",
+    "sample_rate": 32000,
+    "samples": 192000,
+    "resampled": 96000,
+    "windows": 6,
+    "all_silent": false
+  },
+  {
+    "name": "silence-48k",
+    "sample_rate": 48000,
+    "samples": 96000,
+    "resampled": 32000,
+    "windows": 2,
+    "all_silent": true
+  },
+  {
+    "name": "event-then-digital-silence-44k1",
+    "sample_rate": 44100,
+    "samples": 220500,
+    "resampled": 80000,
+    "windows": 2,
+    "all_silent": false
+  }
+]

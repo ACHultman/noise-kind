@@ -1,0 +1,25 @@
+{
+ "engine": "firefox",
+ "version": "162.0.1",
+ "variant": "fp32",
+ "runs": 200,
+ "classify_ms": {
+  "mean": 8.625,
+  "median": 9,
+  "p95": 10
+ },
+ "features_ms": {
+  "mean": 7.965,
+  "median": 8,
+  "p95": 9
+ },
+ "model_ms": {
+  "mean": 0.6600000000000001
+ },
+ "load_ms": 207,
+ "wasm_memory_bytes": 16777216,
+ "main_thread_js_heap_bytes": null,
+ "model_bytes": 736021,
+ "runtime_wasm_bytes": 14848852,
+ "timer_note": "performance.now() in a worker; Firefox and WebKit round it to 1 ms without cross-origin isolation"
+}

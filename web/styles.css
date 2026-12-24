@@ -1,0 +1,240 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --fg: #1c1b19;
+  --muted: #5d5a54;
+  --line: #d9d5cc;
+  --card: #ffffff;
+  --accent: #1f5f8b;
+  --accent-fg: #ffffff;
+  --bar: #1f5f8b;
+  --bar-dim: #9aa7b1;
+  --warn-bg: #fff3d6;
+  --warn-fg: #4a3600;
+  --focus: #b3470b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151618;
+    --fg: #ecebe7;
+    --muted: #a9a59c;
+    --line: #36383c;
+    --card: #1d1f22;
+    --accent: #8cc4ea;
+    --accent-fg: #0d1a24;
+    --bar: #8cc4ea;
+    --bar-dim: #5a6670;
+    --warn-bg: #3a2e0c;
+    --warn-fg: #ffe9ad;
+    --focus: #ffb37a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    1rem/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 2rem 0 0.4rem;
+}
+
+.lede {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.hint,
+caption,
+footer {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+#status {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--card);
+  font-size: 0.92rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+button {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'],
+#mic {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  font-size: 0.95rem;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.banner {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+.verdict {
+  margin: 0.25rem 0 0;
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+#confidence {
+  margin-left: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#detail {
+  margin: 0.1rem 0 0.75rem;
+  min-height: 1.4em;
+}
+
+.bars {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bars caption {
+  text-align: left;
+  padding-bottom: 0.4rem;
+}
+
+.bars th {
+  width: 7.5rem;
+  padding: 0.2rem 0.5rem 0.2rem 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.bars td.value {
+  width: 3.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars tr.top th,
+.bars tr.top td.value {
+  font-weight: 650;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  background: var(--bar-dim);
+}
+
+tr.top .fill {
+  background: var(--bar);
+}
+
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--threshold, 0.5) * 100%);
+  width: 2px;
+  background: var(--fg);
+  opacity: 0.55;
+}
+
+footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: width 120ms linear;
+  }
+}

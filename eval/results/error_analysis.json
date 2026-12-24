@@ -1,0 +1,3922 @@
+{
+ "threshold": 0.4974469856899941,
+ "fsd50k_largest_confusions": [
+  {
+   "true": "music",
+   "predicted": "other",
+   "clips": 187,
+   "share_of_true": 0.12326961107448912
+  },
+  {
+   "true": "other",
+   "predicted": "music",
+   "clips": 170,
+   "share_of_true": 0.03188297074268567
+  },
+  {
+   "true": "other",
+   "predicted": "traffic",
+   "clips": 147,
+   "share_of_true": 0.027569392348087023
+  },
+  {
+   "true": "construction",
+   "predicted": "other",
+   "clips": 123,
+   "share_of_true": 0.6721311475409836
+  },
+  {
+   "true": "other",
+   "predicted": "voices",
+   "clips": 108,
+   "share_of_true": 0.020255063765941484
+  },
+  {
+   "true": "traffic",
+   "predicted": "other",
+   "clips": 84,
+   "share_of_true": 0.27722772277227725
+  },
+  {
+   "true": "voices",
+   "predicted": "other",
+   "clips": 73,
+   "share_of_true": 0.12762237762237763
+  },
+  {
+   "true": "other",
+   "predicted": "construction",
+   "clips": 71,
+   "share_of_true": 0.01331582895723931
+  },
+  {
+   "true": "music",
+   "predicted": "voices",
+   "clips": 61,
+   "share_of_true": 0.04021094264996704
+  },
+  {
+   "true": "other",
+   "predicted": "alarm",
+   "clips": 39,
+   "share_of_true": 0.007314328582145537
+  },
+  {
+   "true": "alarm",
+   "predicted": "music",
+   "clips": 35,
+   "share_of_true": 0.23809523809523808
+  },
+  {
+   "true": "alarm",
+   "predicted": "other",
+   "clips": 32,
+   "share_of_true": 0.21768707482993196
+  },
+  {
+   "true": "music",
+   "predicted": "alarm",
+   "clips": 27,
+   "share_of_true": 0.017798286090969017
+  },
+  {
+   "true": "traffic",
+   "predicted": "music",
+   "clips": 23,
+   "share_of_true": 0.07590759075907591
+  }
+ ],
+ "fsd50k_recall_by_source_label": [
+  {
+   "category": "construction",
+   "source_label": "Hammer",
+   "clips": 55,
+   "recall": 0.14545454545454545,
+   "predicted": {
+    "other": 43,
+    "construction": 8,
+    "music": 3
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "Sawing",
+   "clips": 48,
+   "recall": 0.3958333333333333,
+   "predicted": {
+    "other": 27,
+    "construction": 19,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "Drill",
+   "clips": 27,
+   "recall": 0.2962962962962963,
+   "predicted": {
+    "other": 16,
+    "construction": 8,
+    "traffic": 3
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "Tools",
+   "clips": 20,
+   "recall": 0.0,
+   "predicted": {
+    "other": 16,
+    "traffic": 2,
+    "music": 1
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "Filing_(rasp)",
+   "clips": 16,
+   "recall": 0.0625,
+   "predicted": {
+    "other": 13,
+    "dog": 2,
+    "construction": 1
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "Chainsaw",
+   "clips": 10,
+   "recall": 0.3,
+   "predicted": {
+    "other": 5,
+    "construction": 3,
+    "voices": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Electric_guitar",
+   "clips": 91,
+   "recall": 0.9340659340659341,
+   "predicted": {
+    "music": 85,
+    "traffic": 2,
+    "other": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Acoustic_guitar",
+   "clips": 91,
+   "recall": 0.967032967032967,
+   "predicted": {
+    "music": 88,
+    "other": 2,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Hi-hat",
+   "clips": 77,
+   "recall": 0.6623376623376623,
+   "predicted": {
+    "music": 51,
+    "other": 21,
+    "construction": 4
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Double_bass",
+   "clips": 66,
+   "recall": 0.8939393939393939,
+   "predicted": {
+    "music": 59,
+    "traffic": 3,
+    "construction": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Scratching_(performance_technique)",
+   "clips": 63,
+   "recall": 0.5396825396825397,
+   "predicted": {
+    "music": 34,
+    "other": 21,
+    "voices": 6
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Gong",
+   "clips": 61,
+   "recall": 0.9180327868852459,
+   "predicted": {
+    "music": 56,
+    "other": 3,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Glockenspiel",
+   "clips": 59,
+   "recall": 0.7966101694915254,
+   "predicted": {
+    "music": 47,
+    "other": 11,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Bass_guitar",
+   "clips": 56,
+   "recall": 0.9107142857142857,
+   "predicted": {
+    "music": 51,
+    "other": 3,
+    "construction": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Harmonica",
+   "clips": 56,
+   "recall": 0.9464285714285714,
+   "predicted": {
+    "music": 53,
+    "alarm": 2,
+    "other": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Cowbell",
+   "clips": 53,
+   "recall": 0.2641509433962264,
+   "predicted": {
+    "other": 36,
+    "music": 14,
+    "alarm": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Crash_cymbal",
+   "clips": 49,
+   "recall": 1.0,
+   "predicted": {
+    "music": 49
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Piano",
+   "clips": 49,
+   "recall": 0.9387755102040817,
+   "predicted": {
+    "music": 46,
+    "alarm": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Rattle_(instrument)",
+   "clips": 47,
+   "recall": 0.44680851063829785,
+   "predicted": {
+    "other": 25,
+    "music": 21,
+    "construction": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Strum",
+   "clips": 46,
+   "recall": 0.9782608695652174,
+   "predicted": {
+    "music": 45,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Trumpet",
+   "clips": 45,
+   "recall": 0.9777777777777777,
+   "predicted": {
+    "music": 44,
+    "other": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Snare_drum",
+   "clips": 44,
+   "recall": 0.8863636363636364,
+   "predicted": {
+    "music": 39,
+    "other": 5
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Female_singing",
+   "clips": 40,
+   "recall": 0.55,
+   "predicted": {
+    "music": 22,
+    "voices": 17,
+    "other": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Tambourine",
+   "clips": 40,
+   "recall": 0.575,
+   "predicted": {
+    "music": 23,
+    "other": 17
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Harp",
+   "clips": 39,
+   "recall": 0.9230769230769231,
+   "predicted": {
+    "music": 36,
+    "alarm": 2,
+    "other": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Flute",
+   "clips": 38,
+   "recall": 0.8157894736842105,
+   "predicted": {
+    "music": 31,
+    "alarm": 6,
+    "voices": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Tabla",
+   "clips": 38,
+   "recall": 0.9736842105263158,
+   "predicted": {
+    "music": 37,
+    "other": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Bass_drum",
+   "clips": 35,
+   "recall": 0.8857142857142857,
+   "predicted": {
+    "music": 31,
+    "other": 4
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Male_singing",
+   "clips": 34,
+   "recall": 0.2647058823529412,
+   "predicted": {
+    "voices": 22,
+    "music": 9,
+    "other": 3
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Accordion",
+   "clips": 30,
+   "recall": 1.0,
+   "predicted": {
+    "music": 30
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Drum_kit",
+   "clips": 27,
+   "recall": 0.9259259259259259,
+   "predicted": {
+    "music": 25,
+    "other": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Orchestra",
+   "clips": 22,
+   "recall": 1.0,
+   "predicted": {
+    "music": 22
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Marimba_and_xylophone",
+   "clips": 21,
+   "recall": 0.23809523809523808,
+   "predicted": {
+    "other": 8,
+    "alarm": 8,
+    "music": 5
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Organ",
+   "clips": 21,
+   "recall": 0.9047619047619048,
+   "predicted": {
+    "music": 19,
+    "other": 1,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Cello",
+   "clips": 17,
+   "recall": 1.0,
+   "predicted": {
+    "music": 17
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Steel_guitar_and_slide_guitar",
+   "clips": 15,
+   "recall": 0.7333333333333333,
+   "predicted": {
+    "music": 11,
+    "other": 3,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Choir",
+   "clips": 15,
+   "recall": 1.0,
+   "predicted": {
+    "music": 15
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Trombone",
+   "clips": 11,
+   "recall": 1.0,
+   "predicted": {
+    "music": 11
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Singing_bowl",
+   "clips": 11,
+   "recall": 1.0,
+   "predicted": {
+    "music": 11
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Rapping",
+   "clips": 11,
+   "recall": 0.0,
+   "predicted": {
+    "voices": 11
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Violin_and_fiddle",
+   "clips": 11,
+   "recall": 0.8181818181818182,
+   "predicted": {
+    "music": 9,
+    "other": 2
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Sitar",
+   "clips": 9,
+   "recall": 1.0,
+   "predicted": {
+    "music": 9
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "Soprano_saxophone",
+   "clips": 8,
+   "recall": 0.875,
+   "predicted": {
+    "music": 7,
+    "other": 1
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Motorcycle",
+   "clips": 48,
+   "recall": 0.7708333333333334,
+   "predicted": {
+    "traffic": 37,
+    "other": 7,
+    "construction": 2
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Car",
+   "clips": 47,
+   "recall": 0.46808510638297873,
+   "predicted": {
+    "other": 22,
+    "traffic": 22,
+    "construction": 2
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Bus",
+   "clips": 44,
+   "recall": 0.4772727272727273,
+   "predicted": {
+    "other": 21,
+    "traffic": 21,
+    "voices": 2
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Race_car_and_auto_racing",
+   "clips": 37,
+   "recall": 0.7297297297297297,
+   "predicted": {
+    "traffic": 27,
+    "music": 5,
+    "other": 4
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Engine_starting",
+   "clips": 31,
+   "recall": 0.7096774193548387,
+   "predicted": {
+    "traffic": 22,
+    "other": 9
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Car_passing_by",
+   "clips": 30,
+   "recall": 0.6666666666666666,
+   "predicted": {
+    "traffic": 20,
+    "other": 8,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Vehicle_horn_and_car_horn_and_honking",
+   "clips": 27,
+   "recall": 0.37037037037037035,
+   "predicted": {
+    "music": 12,
+    "traffic": 10,
+    "other": 3
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Traffic_noise_and_roadway_noise",
+   "clips": 24,
+   "recall": 0.8333333333333334,
+   "predicted": {
+    "traffic": 20,
+    "other": 4
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Truck",
+   "clips": 15,
+   "recall": 0.4666666666666667,
+   "predicted": {
+    "traffic": 7,
+    "other": 7,
+    "music": 1
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Engine",
+   "clips": 14,
+   "recall": 0.5,
+   "predicted": {
+    "traffic": 7,
+    "music": 3,
+    "other": 3
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Accelerating_and_revving_and_vroom",
+   "clips": 14,
+   "recall": 0.6428571428571429,
+   "predicted": {
+    "traffic": 9,
+    "other": 3,
+    "music": 2
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "Idling",
+   "clips": 9,
+   "recall": 0.7777777777777778,
+   "predicted": {
+    "traffic": 7,
+    "other": 2
+   }
+  },
+  {
+   "category": "dog",
+   "source_label": "Bark",
+   "clips": 42,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "dog": 36,
+    "other": 4,
+    "music": 1
+   }
+  },
+  {
+   "category": "dog",
+   "source_label": "Dog",
+   "clips": 13,
+   "recall": 0.15384615384615385,
+   "predicted": {
+    "other": 10,
+    "dog": 2,
+    "voices": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Screaming",
+   "clips": 77,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "voices": 66,
+    "other": 7,
+    "alarm": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Crowd",
+   "clips": 56,
+   "recall": 0.8035714285714286,
+   "predicted": {
+    "voices": 45,
+    "other": 9,
+    "music": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Applause",
+   "clips": 54,
+   "recall": 0.8888888888888888,
+   "predicted": {
+    "voices": 48,
+    "other": 6
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Male_speech_and_man_speaking",
+   "clips": 51,
+   "recall": 0.9803921568627451,
+   "predicted": {
+    "voices": 50,
+    "other": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Whispering",
+   "clips": 48,
+   "recall": 0.6666666666666666,
+   "predicted": {
+    "voices": 32,
+    "other": 16
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Giggle",
+   "clips": 43,
+   "recall": 0.9534883720930233,
+   "predicted": {
+    "voices": 41,
+    "other": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Female_speech_and_woman_speaking",
+   "clips": 38,
+   "recall": 1.0,
+   "predicted": {
+    "voices": 38
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Yell",
+   "clips": 34,
+   "recall": 0.9117647058823529,
+   "predicted": {
+    "voices": 31,
+    "music": 2,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Child_speech_and_kid_speaking",
+   "clips": 25,
+   "recall": 1.0,
+   "predicted": {
+    "voices": 25
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Laughter",
+   "clips": 25,
+   "recall": 0.92,
+   "predicted": {
+    "voices": 23,
+    "other": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Cheering",
+   "clips": 24,
+   "recall": 0.875,
+   "predicted": {
+    "voices": 21,
+    "other": 2,
+    "construction": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Human_voice",
+   "clips": 18,
+   "recall": 0.3888888888888889,
+   "predicted": {
+    "voices": 7,
+    "other": 5,
+    "music": 4
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Baby_cry_and_infant_cry",
+   "clips": 15,
+   "recall": 0.8,
+   "predicted": {
+    "voices": 12,
+    "other": 3
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Speech_synthesizer",
+   "clips": 14,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "voices": 12,
+    "other": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Children_playing",
+   "clips": 14,
+   "recall": 0.14285714285714285,
+   "predicted": {
+    "other": 12,
+    "voices": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Chatter",
+   "clips": 12,
+   "recall": 0.9166666666666666,
+   "predicted": {
+    "voices": 11,
+    "other": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Crying_and_sobbing",
+   "clips": 12,
+   "recall": 0.8333333333333334,
+   "predicted": {
+    "voices": 10,
+    "other": 2
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Conversation",
+   "clips": 11,
+   "recall": 0.9090909090909091,
+   "predicted": {
+    "voices": 10,
+    "other": 1
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "Baby_laughter",
+   "clips": 10,
+   "recall": 1.0,
+   "predicted": {
+    "voices": 10
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Ringtone",
+   "clips": 32,
+   "recall": 0.375,
+   "predicted": {
+    "music": 13,
+    "alarm": 12,
+    "other": 6
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Alarm",
+   "clips": 31,
+   "recall": 0.3870967741935484,
+   "predicted": {
+    "alarm": 12,
+    "music": 9,
+    "other": 9
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Alarm_clock",
+   "clips": 18,
+   "recall": 0.7777777777777778,
+   "predicted": {
+    "alarm": 14,
+    "other": 4
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Telephone_bell_ringing",
+   "clips": 18,
+   "recall": 0.5555555555555556,
+   "predicted": {
+    "alarm": 10,
+    "other": 6,
+    "music": 2
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Siren",
+   "clips": 14,
+   "recall": 0.6428571428571429,
+   "predicted": {
+    "alarm": 9,
+    "music": 4,
+    "dog": 1
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Buzzer",
+   "clips": 11,
+   "recall": 0.2727272727272727,
+   "predicted": {
+    "other": 5,
+    "music": 3,
+    "alarm": 3
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Police_car_(siren)",
+   "clips": 10,
+   "recall": 1.0,
+   "predicted": {
+    "alarm": 10
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "Fire_alarm",
+   "clips": 8,
+   "recall": 0.5,
+   "predicted": {
+    "music": 4,
+    "alarm": 4
+   }
+  },
+  {
+   "category": "aircraft",
+   "source_label": "Fixed-wing_aircraft_and_airplane",
+   "clips": 36,
+   "recall": 0.4444444444444444,
+   "predicted": {
+    "aircraft": 16,
+    "other": 12,
+    "traffic": 7
+   }
+  },
+  {
+   "category": "aircraft",
+   "source_label": "Helicopter",
+   "clips": 16,
+   "recall": 0.375,
+   "predicted": {
+    "aircraft": 6,
+    "other": 5,
+    "traffic": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chirp_and_tweet",
+   "clips": 223,
+   "recall": 0.9596412556053812,
+   "predicted": {
+    "other": 214,
+    "voices": 5,
+    "traffic": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Water_tap_and_faucet",
+   "clips": 174,
+   "recall": 0.9827586206896551,
+   "predicted": {
+    "other": 171,
+    "music": 1,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Squeak",
+   "clips": 163,
+   "recall": 0.8895705521472392,
+   "predicted": {
+    "other": 145,
+    "music": 8,
+    "traffic": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chink_and_clink",
+   "clips": 156,
+   "recall": 0.9038461538461539,
+   "predicted": {
+    "other": 141,
+    "music": 9,
+    "construction": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Slam",
+   "clips": 147,
+   "recall": 0.9183673469387755,
+   "predicted": {
+    "other": 135,
+    "traffic": 8,
+    "construction": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Trickle_and_dribble",
+   "clips": 144,
+   "recall": 0.9930555555555556,
+   "predicted": {
+    "other": 143,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Walk_and_footsteps",
+   "clips": 132,
+   "recall": 0.9848484848484849,
+   "predicted": {
+    "other": 130,
+    "voices": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Dishes_and_pots_and_pans",
+   "clips": 126,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "other": 108,
+    "music": 17,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Breathing",
+   "clips": 125,
+   "recall": 0.912,
+   "predicted": {
+    "other": 114,
+    "voices": 9,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Tap",
+   "clips": 124,
+   "recall": 0.9596774193548387,
+   "predicted": {
+    "other": 119,
+    "construction": 3,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Thunder",
+   "clips": 124,
+   "recall": 0.9838709677419355,
+   "predicted": {
+    "other": 122,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cutlery_and_silverware",
+   "clips": 117,
+   "recall": 0.9145299145299145,
+   "predicted": {
+    "other": 107,
+    "music": 7,
+    "construction": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sink_(filling_or_washing)",
+   "clips": 114,
+   "recall": 0.9824561403508771,
+   "predicted": {
+    "other": 112,
+    "traffic": 1,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Rattle",
+   "clips": 105,
+   "recall": 0.9523809523809523,
+   "predicted": {
+    "other": 100,
+    "music": 2,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Splash_and_splatter",
+   "clips": 102,
+   "recall": 0.9705882352941176,
+   "predicted": {
+    "other": 99,
+    "traffic": 1,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Tearing",
+   "clips": 102,
+   "recall": 0.9803921568627451,
+   "predicted": {
+    "other": 100,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Crackle",
+   "clips": 97,
+   "recall": 0.9587628865979382,
+   "predicted": {
+    "other": 93,
+    "music": 2,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gurgling",
+   "clips": 96,
+   "recall": 1.0,
+   "predicted": {
+    "other": 96
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Wood",
+   "clips": 94,
+   "recall": 0.925531914893617,
+   "predicted": {
+    "other": 87,
+    "music": 3,
+    "construction": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Zipper_(clothing)",
+   "clips": 94,
+   "recall": 0.9787234042553191,
+   "predicted": {
+    "other": 92,
+    "traffic": 1,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Whoosh_and_swoosh_and_swish",
+   "clips": 94,
+   "recall": 0.9574468085106383,
+   "predicted": {
+    "other": 90,
+    "music": 3,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Drip",
+   "clips": 92,
+   "recall": 0.9891304347826086,
+   "predicted": {
+    "other": 91,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Knock",
+   "clips": 89,
+   "recall": 0.9550561797752809,
+   "predicted": {
+    "other": 85,
+    "construction": 3,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Stream",
+   "clips": 87,
+   "recall": 0.9885057471264368,
+   "predicted": {
+    "other": 86,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Hiss",
+   "clips": 87,
+   "recall": 0.9310344827586207,
+   "predicted": {
+    "other": 81,
+    "construction": 2,
+    "aircraft": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Shatter",
+   "clips": 86,
+   "recall": 0.9302325581395349,
+   "predicted": {
+    "other": 80,
+    "traffic": 3,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Fart",
+   "clips": 85,
+   "recall": 0.8823529411764706,
+   "predicted": {
+    "other": 75,
+    "music": 4,
+    "voices": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Burping_and_eructation",
+   "clips": 85,
+   "recall": 0.9764705882352941,
+   "predicted": {
+    "other": 83,
+    "voices": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Writing",
+   "clips": 83,
+   "recall": 0.9518072289156626,
+   "predicted": {
+    "other": 79,
+    "traffic": 1,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Crumpling_and_crinkling",
+   "clips": 83,
+   "recall": 1.0,
+   "predicted": {
+    "other": 83
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Coin_(dropping)",
+   "clips": 80,
+   "recall": 0.9625,
+   "predicted": {
+    "other": 77,
+    "music": 2,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Computer_keyboard",
+   "clips": 78,
+   "recall": 0.9871794871794872,
+   "predicted": {
+    "other": 77,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Crushing",
+   "clips": 77,
+   "recall": 0.987012987012987,
+   "predicted": {
+    "other": 76,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Wind_noise_(microphone)",
+   "clips": 75,
+   "recall": 0.96,
+   "predicted": {
+    "other": 72,
+    "traffic": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Rain_on_surface",
+   "clips": 75,
+   "recall": 0.9866666666666667,
+   "predicted": {
+    "other": 74,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cricket",
+   "clips": 74,
+   "recall": 0.972972972972973,
+   "predicted": {
+    "other": 72,
+    "music": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Wind",
+   "clips": 74,
+   "recall": 0.918918918918919,
+   "predicted": {
+    "other": 68,
+    "music": 3,
+    "aircraft": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Camera",
+   "clips": 72,
+   "recall": 0.9444444444444444,
+   "predicted": {
+    "other": 68,
+    "construction": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Rain",
+   "clips": 71,
+   "recall": 1.0,
+   "predicted": {
+    "other": 71
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Run",
+   "clips": 70,
+   "recall": 0.9428571428571428,
+   "predicted": {
+    "other": 66,
+    "construction": 2,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Raindrop",
+   "clips": 69,
+   "recall": 0.9855072463768116,
+   "predicted": {
+    "other": 68,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Meow",
+   "clips": 68,
+   "recall": 0.7647058823529411,
+   "predicted": {
+    "other": 52,
+    "voices": 13,
+    "dog": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Tick-tock",
+   "clips": 68,
+   "recall": 0.9411764705882353,
+   "predicted": {
+    "other": 64,
+    "music": 3,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Thump_and_thud",
+   "clips": 67,
+   "recall": 0.8208955223880597,
+   "predicted": {
+    "other": 55,
+    "traffic": 6,
+    "music": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Toilet_flush",
+   "clips": 67,
+   "recall": 0.9701492537313433,
+   "predicted": {
+    "other": 65,
+    "traffic": 1,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cough",
+   "clips": 67,
+   "recall": 0.7910447761194029,
+   "predicted": {
+    "other": 53,
+    "voices": 14
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chewing_and_mastication",
+   "clips": 67,
+   "recall": 0.9850746268656716,
+   "predicted": {
+    "other": 66,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Keys_jangling",
+   "clips": 66,
+   "recall": 0.9696969696969697,
+   "predicted": {
+    "other": 64,
+    "construction": 1,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Drawer_open_or_close",
+   "clips": 65,
+   "recall": 0.9692307692307692,
+   "predicted": {
+    "other": 63,
+    "construction": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Waves_and_surf",
+   "clips": 64,
+   "recall": 0.921875,
+   "predicted": {
+    "other": 59,
+    "aircraft": 3,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Crack",
+   "clips": 64,
+   "recall": 1.0,
+   "predicted": {
+    "other": 64
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gunshot_and_gunfire",
+   "clips": 63,
+   "recall": 1.0,
+   "predicted": {
+    "other": 63
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Fire",
+   "clips": 62,
+   "recall": 0.9516129032258065,
+   "predicted": {
+    "other": 59,
+    "aircraft": 2,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Buzz",
+   "clips": 61,
+   "recall": 0.819672131147541,
+   "predicted": {
+    "other": 50,
+    "traffic": 8,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Light_engine_(high_frequency)",
+   "clips": 60,
+   "recall": 0.7,
+   "predicted": {
+    "other": 42,
+    "traffic": 11,
+    "construction": 6
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Finger_snapping",
+   "clips": 60,
+   "recall": 0.9333333333333333,
+   "predicted": {
+    "other": 56,
+    "construction": 3,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bell",
+   "clips": 59,
+   "recall": 0.6440677966101694,
+   "predicted": {
+    "other": 38,
+    "music": 9,
+    "traffic": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Microwave_oven",
+   "clips": 59,
+   "recall": 0.6101694915254238,
+   "predicted": {
+    "other": 36,
+    "traffic": 17,
+    "alarm": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sliding_door",
+   "clips": 59,
+   "recall": 0.9322033898305084,
+   "predicted": {
+    "other": 55,
+    "traffic": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Printer",
+   "clips": 58,
+   "recall": 0.8793103448275862,
+   "predicted": {
+    "other": 51,
+    "traffic": 3,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Fill_(with_liquid)",
+   "clips": 58,
+   "recall": 0.9827586206896551,
+   "predicted": {
+    "other": 57,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Packing_tape_and_duct_tape",
+   "clips": 58,
+   "recall": 1.0,
+   "predicted": {
+    "other": 58
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Purr",
+   "clips": 57,
+   "recall": 0.8596491228070176,
+   "predicted": {
+    "other": 49,
+    "traffic": 4,
+    "voices": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sigh",
+   "clips": 56,
+   "recall": 0.9107142857142857,
+   "predicted": {
+    "other": 51,
+    "voices": 3,
+    "dog": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Scissors",
+   "clips": 55,
+   "recall": 0.9636363636363636,
+   "predicted": {
+    "other": 53,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sneeze",
+   "clips": 55,
+   "recall": 0.5636363636363636,
+   "predicted": {
+    "other": 31,
+    "voices": 23,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cupboard_open_or_close",
+   "clips": 53,
+   "recall": 0.8867924528301887,
+   "predicted": {
+    "other": 47,
+    "traffic": 4,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bathtub_(filling_or_washing)",
+   "clips": 52,
+   "recall": 0.9615384615384616,
+   "predicted": {
+    "other": 50,
+    "music": 1,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Screech",
+   "clips": 51,
+   "recall": 0.9019607843137255,
+   "predicted": {
+    "other": 46,
+    "music": 2,
+    "voices": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Mechanical_fan",
+   "clips": 50,
+   "recall": 0.6,
+   "predicted": {
+    "other": 30,
+    "traffic": 12,
+    "music": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Machine_gun",
+   "clips": 49,
+   "recall": 0.9387755102040817,
+   "predicted": {
+    "other": 46,
+    "aircraft": 2,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Wind_chime",
+   "clips": 49,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "other": 42,
+    "alarm": 5,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Tick",
+   "clips": 49,
+   "recall": 0.8979591836734694,
+   "predicted": {
+    "other": 44,
+    "construction": 2,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bird_vocalization_and_bird_call_and_bird_song",
+   "clips": 49,
+   "recall": 0.7142857142857143,
+   "predicted": {
+    "other": 35,
+    "music": 6,
+    "traffic": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Frying_(food)",
+   "clips": 48,
+   "recall": 0.9583333333333334,
+   "predicted": {
+    "other": 46,
+    "construction": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Typewriter",
+   "clips": 48,
+   "recall": 0.9166666666666666,
+   "predicted": {
+    "other": 44,
+    "construction": 2,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Clunk",
+   "clips": 45,
+   "recall": 0.8666666666666667,
+   "predicted": {
+    "other": 39,
+    "music": 3,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Skateboard",
+   "clips": 43,
+   "recall": 0.9534883720930233,
+   "predicted": {
+    "other": 41,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Train",
+   "clips": 42,
+   "recall": 0.7380952380952381,
+   "predicted": {
+    "other": 31,
+    "traffic": 7,
+    "aircraft": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Water",
+   "clips": 41,
+   "recall": 0.975609756097561,
+   "predicted": {
+    "other": 40,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gears",
+   "clips": 41,
+   "recall": 0.9024390243902439,
+   "predicted": {
+    "other": 37,
+    "traffic": 2,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gasp",
+   "clips": 39,
+   "recall": 0.7948717948717948,
+   "predicted": {
+    "other": 31,
+    "voices": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bicycle_bell",
+   "clips": 38,
+   "recall": 0.7631578947368421,
+   "predicted": {
+    "other": 29,
+    "alarm": 8,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bicycle",
+   "clips": 37,
+   "recall": 0.918918918918919,
+   "predicted": {
+    "other": 34,
+    "traffic": 2,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Church_bell",
+   "clips": 37,
+   "recall": 0.2702702702702703,
+   "predicted": {
+    "music": 27,
+    "other": 10
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Boiling",
+   "clips": 36,
+   "recall": 0.9166666666666666,
+   "predicted": {
+    "other": 33,
+    "construction": 2,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Squawk",
+   "clips": 36,
+   "recall": 0.8888888888888888,
+   "predicted": {
+    "other": 32,
+    "voices": 3,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Fireworks",
+   "clips": 35,
+   "recall": 1.0,
+   "predicted": {
+    "other": 35
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Ratchet_and_pawl",
+   "clips": 35,
+   "recall": 1.0,
+   "predicted": {
+    "other": 35
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chime",
+   "clips": 34,
+   "recall": 0.5294117647058824,
+   "predicted": {
+    "other": 18,
+    "music": 12,
+    "alarm": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Boom",
+   "clips": 33,
+   "recall": 0.9090909090909091,
+   "predicted": {
+    "other": 30,
+    "traffic": 2,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Glass",
+   "clips": 32,
+   "recall": 0.78125,
+   "predicted": {
+    "other": 25,
+    "music": 6,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Insect",
+   "clips": 32,
+   "recall": 0.9375,
+   "predicted": {
+    "other": 30,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Liquid",
+   "clips": 29,
+   "recall": 0.9310344827586207,
+   "predicted": {
+    "other": 27,
+    "traffic": 1,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Slosh",
+   "clips": 29,
+   "recall": 1.0,
+   "predicted": {
+    "other": 29
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Hands",
+   "clips": 29,
+   "recall": 1.0,
+   "predicted": {
+    "other": 29
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Biting",
+   "clips": 28,
+   "recall": 1.0,
+   "predicted": {
+    "other": 28
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Croak",
+   "clips": 25,
+   "recall": 0.88,
+   "predicted": {
+    "other": 22,
+    "traffic": 2,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Subway_and_metro_and_underground",
+   "clips": 24,
+   "recall": 0.75,
+   "predicted": {
+    "other": 18,
+    "traffic": 3,
+    "aircraft": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Thunk",
+   "clips": 23,
+   "recall": 0.7391304347826086,
+   "predicted": {
+    "other": 17,
+    "music": 5,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gull_and_seagull",
+   "clips": 23,
+   "recall": 0.8695652173913043,
+   "predicted": {
+    "other": 20,
+    "alarm": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Velcro_and_hook_and_loop_fastener",
+   "clips": 23,
+   "recall": 1.0,
+   "predicted": {
+    "other": 23
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Door",
+   "clips": 22,
+   "recall": 0.9545454545454546,
+   "predicted": {
+    "other": 21,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bird_flight_and_flapping_wings",
+   "clips": 21,
+   "recall": 0.9047619047619048,
+   "predicted": {
+    "other": 19,
+    "voices": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cellphone_buzz_and_vibrating_alert",
+   "clips": 20,
+   "recall": 0.65,
+   "predicted": {
+    "other": 13,
+    "music": 5,
+    "alarm": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Hair_dryer",
+   "clips": 20,
+   "recall": 0.55,
+   "predicted": {
+    "other": 11,
+    "construction": 7,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sniff",
+   "clips": 19,
+   "recall": 0.9473684210526315,
+   "predicted": {
+    "other": 18,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chopping_(food)",
+   "clips": 18,
+   "recall": 0.9444444444444444,
+   "predicted": {
+    "other": 17,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Crowing_and_cock-a-doodle-doo",
+   "clips": 18,
+   "recall": 0.6666666666666666,
+   "predicted": {
+    "other": 12,
+    "voices": 5,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Caw",
+   "clips": 18,
+   "recall": 0.8888888888888888,
+   "predicted": {
+    "other": 16,
+    "voices": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Vacuum_cleaner",
+   "clips": 18,
+   "recall": 0.5,
+   "predicted": {
+    "other": 9,
+    "traffic": 4,
+    "construction": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Telephone_dialing_and_DTMF",
+   "clips": 18,
+   "recall": 0.6666666666666666,
+   "predicted": {
+    "other": 12,
+    "alarm": 4,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Howl_(wind)",
+   "clips": 17,
+   "recall": 0.6470588235294118,
+   "predicted": {
+    "other": 11,
+    "traffic": 4,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Train_horn",
+   "clips": 17,
+   "recall": 0.5882352941176471,
+   "predicted": {
+    "other": 10,
+    "traffic": 4,
+    "music": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Waterfall",
+   "clips": 16,
+   "recall": 1.0,
+   "predicted": {
+    "other": 16
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Explosion",
+   "clips": 16,
+   "recall": 1.0,
+   "predicted": {
+    "other": 16
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Burst_and_pop",
+   "clips": 16,
+   "recall": 1.0,
+   "predicted": {
+    "other": 16
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Snap",
+   "clips": 16,
+   "recall": 1.0,
+   "predicted": {
+    "other": 16
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Ding-dong",
+   "clips": 16,
+   "recall": 0.4375,
+   "predicted": {
+    "music": 8,
+    "other": 7,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Electric_shaver_and_electric_razor",
+   "clips": 16,
+   "recall": 0.9375,
+   "predicted": {
+    "other": 15,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Pour",
+   "clips": 15,
+   "recall": 0.9333333333333333,
+   "predicted": {
+    "other": 14,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Mechanisms",
+   "clips": 15,
+   "recall": 0.8666666666666667,
+   "predicted": {
+    "other": 13,
+    "traffic": 1,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Throat_clearing",
+   "clips": 15,
+   "recall": 0.6666666666666666,
+   "predicted": {
+    "other": 10,
+    "voices": 5
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Rustling_leaves",
+   "clips": 15,
+   "recall": 1.0,
+   "predicted": {
+    "other": 15
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Yawn",
+   "clips": 15,
+   "recall": 0.6,
+   "predicted": {
+    "other": 9,
+    "voices": 6
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Snoring",
+   "clips": 15,
+   "recall": 0.9333333333333333,
+   "predicted": {
+    "other": 14,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Doorbell",
+   "clips": 14,
+   "recall": 0.8571428571428571,
+   "predicted": {
+    "other": 12,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Air_conditioning",
+   "clips": 14,
+   "recall": 0.5,
+   "predicted": {
+    "other": 7,
+    "traffic": 5,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Splinter",
+   "clips": 14,
+   "recall": 0.9285714285714286,
+   "predicted": {
+    "other": 13,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Hoot",
+   "clips": 14,
+   "recall": 0.7142857142857143,
+   "predicted": {
+    "other": 10,
+    "voices": 2,
+    "dog": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sewing_machine",
+   "clips": 14,
+   "recall": 0.7142857142857143,
+   "predicted": {
+    "other": 10,
+    "traffic": 3,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Toothbrush",
+   "clips": 14,
+   "recall": 1.0,
+   "predicted": {
+    "other": 14
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Blender",
+   "clips": 13,
+   "recall": 0.6923076923076923,
+   "predicted": {
+    "other": 9,
+    "construction": 3,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Shuffling_cards",
+   "clips": 13,
+   "recall": 1.0,
+   "predicted": {
+    "other": 13
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bleat",
+   "clips": 12,
+   "recall": 0.75,
+   "predicted": {
+    "other": 9,
+    "aircraft": 1,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Artillery_fire",
+   "clips": 12,
+   "recall": 1.0,
+   "predicted": {
+    "other": 12
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Dial_tone",
+   "clips": 10,
+   "recall": 0.5,
+   "predicted": {
+    "other": 5,
+    "music": 3,
+    "alarm": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Clip-clop",
+   "clips": 10,
+   "recall": 1.0,
+   "predicted": {
+    "other": 10
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Clock",
+   "clips": 10,
+   "recall": 0.4,
+   "predicted": {
+    "music": 6,
+    "other": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Growling",
+   "clips": 9,
+   "recall": 0.7777777777777778,
+   "predicted": {
+    "other": 7,
+    "voices": 1,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Spray",
+   "clips": 9,
+   "recall": 0.8888888888888888,
+   "predicted": {
+    "other": 8,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Lawn_mower",
+   "clips": 9,
+   "recall": 0.0,
+   "predicted": {
+    "traffic": 8,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cash_register",
+   "clips": 8,
+   "recall": 0.875,
+   "predicted": {
+    "other": 7,
+    "alarm": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Quack",
+   "clips": 8,
+   "recall": 0.875,
+   "predicted": {
+    "other": 7,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chop",
+   "clips": 8,
+   "recall": 1.0,
+   "predicted": {
+    "other": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Electric_toothbrush",
+   "clips": 8,
+   "recall": 0.875,
+   "predicted": {
+    "other": 7,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Wild_animals",
+   "clips": 8,
+   "recall": 0.875,
+   "predicted": {
+    "other": 7,
+    "voices": 1
+   }
+  }
+ ],
+ "fsd50k_other_labels_most_often_taken_for_a_target": [
+  {
+   "category": "other",
+   "source_label": "Church_bell",
+   "clips": 37,
+   "recall": 0.2702702702702703,
+   "predicted": {
+    "music": 27,
+    "other": 10
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Chime",
+   "clips": 34,
+   "recall": 0.5294117647058824,
+   "predicted": {
+    "other": 18,
+    "music": 12,
+    "alarm": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Hair_dryer",
+   "clips": 20,
+   "recall": 0.55,
+   "predicted": {
+    "other": 11,
+    "construction": 7,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Sneeze",
+   "clips": 55,
+   "recall": 0.5636363636363636,
+   "predicted": {
+    "other": 31,
+    "voices": 23,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Mechanical_fan",
+   "clips": 50,
+   "recall": 0.6,
+   "predicted": {
+    "other": 30,
+    "traffic": 12,
+    "music": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Microwave_oven",
+   "clips": 59,
+   "recall": 0.6101694915254238,
+   "predicted": {
+    "other": 36,
+    "traffic": 17,
+    "alarm": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bell",
+   "clips": 59,
+   "recall": 0.6440677966101694,
+   "predicted": {
+    "other": 38,
+    "music": 9,
+    "traffic": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cellphone_buzz_and_vibrating_alert",
+   "clips": 20,
+   "recall": 0.65,
+   "predicted": {
+    "other": 13,
+    "music": 5,
+    "alarm": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Light_engine_(high_frequency)",
+   "clips": 60,
+   "recall": 0.7,
+   "predicted": {
+    "other": 42,
+    "traffic": 11,
+    "construction": 6
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bird_vocalization_and_bird_call_and_bird_song",
+   "clips": 49,
+   "recall": 0.7142857142857143,
+   "predicted": {
+    "other": 35,
+    "music": 6,
+    "traffic": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Train",
+   "clips": 42,
+   "recall": 0.7380952380952381,
+   "predicted": {
+    "other": 31,
+    "traffic": 7,
+    "aircraft": 3
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Thunk",
+   "clips": 23,
+   "recall": 0.7391304347826086,
+   "predicted": {
+    "other": 17,
+    "music": 5,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Subway_and_metro_and_underground",
+   "clips": 24,
+   "recall": 0.75,
+   "predicted": {
+    "other": 18,
+    "traffic": 3,
+    "aircraft": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Bicycle_bell",
+   "clips": 38,
+   "recall": 0.7631578947368421,
+   "predicted": {
+    "other": 29,
+    "alarm": 8,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Meow",
+   "clips": 68,
+   "recall": 0.7647058823529411,
+   "predicted": {
+    "other": 52,
+    "voices": 13,
+    "dog": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Glass",
+   "clips": 32,
+   "recall": 0.78125,
+   "predicted": {
+    "other": 25,
+    "music": 6,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Cough",
+   "clips": 67,
+   "recall": 0.7910447761194029,
+   "predicted": {
+    "other": 53,
+    "voices": 14
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Gasp",
+   "clips": 39,
+   "recall": 0.7948717948717948,
+   "predicted": {
+    "other": 31,
+    "voices": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Buzz",
+   "clips": 61,
+   "recall": 0.819672131147541,
+   "predicted": {
+    "other": 50,
+    "traffic": 8,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "Thump_and_thud",
+   "clips": 67,
+   "recall": 0.8208955223880597,
+   "predicted": {
+    "other": 55,
+    "traffic": 6,
+    "music": 3
+   }
+  }
+ ],
+ "fsd50k_most_confident_errors": [
+  {
+   "freesound_id": "117043",
+   "url": "https://freesound.org/s/117043/",
+   "title": "power_door_click_02.wav",
+   "labels": "Thump_and_thud",
+   "true": "other",
+   "predicted": "traffic",
+   "confidence": 0.9999254139202164
+  },
+  {
+   "freesound_id": "120968",
+   "url": "https://freesound.org/s/120968/",
+   "title": "100 marimba loop.wav",
+   "labels": "Marimba_and_xylophone",
+   "true": "music",
+   "predicted": "alarm",
+   "confidence": 0.9998749411568041
+  },
+  {
+   "freesound_id": "170455",
+   "url": "https://freesound.org/s/170455/",
+   "title": "fast phone tones DTMF.flac",
+   "labels": "Telephone_dialing_and_DTMF",
+   "true": "other",
+   "predicted": "alarm",
+   "confidence": 0.9996897132951172
+  },
+  {
+   "freesound_id": "127450",
+   "url": "https://freesound.org/s/127450/",
+   "title": "binarychant.aiff",
+   "labels": "Chant",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9996056682866592
+  },
+  {
+   "freesound_id": "380634",
+   "url": "https://freesound.org/s/380634/",
+   "title": "AstromanBoomba02Mushino.wav",
+   "labels": "Male_singing|Rapping",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9995985594118338
+  },
+  {
+   "freesound_id": "321809",
+   "url": "https://freesound.org/s/321809/",
+   "title": "PVC_pipe_hit_2.wav",
+   "labels": "Thunk",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.999571590496932
+  },
+  {
+   "freesound_id": "21711",
+   "url": "https://freesound.org/s/21711/",
+   "title": "galo.wav",
+   "labels": "Crowing_and_cock-a-doodle-doo",
+   "true": "other",
+   "predicted": "voices",
+   "confidence": 0.9995304125618829
+  },
+  {
+   "freesound_id": "380636",
+   "url": "https://freesound.org/s/380636/",
+   "title": "AstromanBoomba04Mushino.wav",
+   "labels": "Male_singing|Rapping",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9994820910565797
+  },
+  {
+   "freesound_id": "185197",
+   "url": "https://freesound.org/s/185197/",
+   "title": "8-tone_tinkle-1-uptemp.wav",
+   "labels": "Ringtone|Glockenspiel|Synthesizer",
+   "true": "music",
+   "predicted": "other",
+   "confidence": 0.9992940916220947
+  },
+  {
+   "freesound_id": "321802",
+   "url": "https://freesound.org/s/321802/",
+   "title": "PVC_pipe_hit_4.wav",
+   "labels": "Thunk",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9990309960400304
+  },
+  {
+   "freesound_id": "418782",
+   "url": "https://freesound.org/s/418782/",
+   "title": "mushino packup04.mp3",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9987786874837955
+  },
+  {
+   "freesound_id": "425317",
+   "url": "https://freesound.org/s/425317/",
+   "title": "Open hat.wav",
+   "labels": "Hi-hat|Synthesizer",
+   "true": "music",
+   "predicted": "other",
+   "confidence": 0.9986150904796445
+  },
+  {
+   "freesound_id": "432211",
+   "url": "https://freesound.org/s/432211/",
+   "title": "Blast it up 01.mp3",
+   "labels": "Rapping",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9985450882251479
+  },
+  {
+   "freesound_id": "244985",
+   "url": "https://freesound.org/s/244985/",
+   "title": "Repair_metal.wav",
+   "labels": "Hammer",
+   "true": "construction",
+   "predicted": "music",
+   "confidence": 0.9984631749047542
+  },
+  {
+   "freesound_id": "321808",
+   "url": "https://freesound.org/s/321808/",
+   "title": "PVC_pipe_hit_3.wav",
+   "labels": "Thunk",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9983603232680953
+  },
+  {
+   "freesound_id": "70883",
+   "url": "https://freesound.org/s/70883/",
+   "title": "dropChisel2.wav",
+   "labels": "Tools",
+   "true": "construction",
+   "predicted": "alarm",
+   "confidence": 0.9981655874549684
+  },
+  {
+   "freesound_id": "332211",
+   "url": "https://freesound.org/s/332211/",
+   "title": "back once again 3 w fx.wav",
+   "labels": "Rapping",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.998039969560637
+  },
+  {
+   "freesound_id": "147529",
+   "url": "https://freesound.org/s/147529/",
+   "title": "showme.wav",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9980064544480243
+  },
+  {
+   "freesound_id": "388470",
+   "url": "https://freesound.org/s/388470/",
+   "title": "bell.wav",
+   "labels": "Church_bell",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9979742315601089
+  },
+  {
+   "freesound_id": "418784",
+   "url": "https://freesound.org/s/418784/",
+   "title": "mushino packup02.mp3",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9978820636260152
+  },
+  {
+   "freesound_id": "135846",
+   "url": "https://freesound.org/s/135846/",
+   "title": "GEAR_MULTIPLE_BURSTS_001.wav",
+   "labels": "Ratchet_and_pawl|Tools",
+   "true": "construction",
+   "predicted": "other",
+   "confidence": 0.9978263509151132
+  },
+  {
+   "freesound_id": "419086",
+   "url": "https://freesound.org/s/419086/",
+   "title": "Loud Buzzer.mp3",
+   "labels": "Buzzer",
+   "true": "alarm",
+   "predicted": "other",
+   "confidence": 0.9977510878845796
+  },
+  {
+   "freesound_id": "321805",
+   "url": "https://freesound.org/s/321805/",
+   "title": "PVC_pipe_hit_1.wav",
+   "labels": "Thunk",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9976915849726627
+  },
+  {
+   "freesound_id": "148931",
+   "url": "https://freesound.org/s/148931/",
+   "title": "Cowbell.wav",
+   "labels": "Cowbell",
+   "true": "music",
+   "predicted": "other",
+   "confidence": 0.9975839812487897
+  },
+  {
+   "freesound_id": "348322",
+   "url": "https://freesound.org/s/348322/",
+   "title": "DoorBell.wav",
+   "labels": "Ding-dong",
+   "true": "other",
+   "predicted": "alarm",
+   "confidence": 0.9975742907534275
+  },
+  {
+   "freesound_id": "54085",
+   "url": "https://freesound.org/s/54085/",
+   "title": "close.wav",
+   "labels": "Car|Slam",
+   "true": "traffic",
+   "predicted": "other",
+   "confidence": 0.9974290687878989
+  },
+  {
+   "freesound_id": "361029",
+   "url": "https://freesound.org/s/361029/",
+   "title": "mangotree02mushino.wav",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9971243987805113
+  },
+  {
+   "freesound_id": "391284",
+   "url": "https://freesound.org/s/391284/",
+   "title": "cough",
+   "labels": "Cough",
+   "true": "other",
+   "predicted": "voices",
+   "confidence": 0.996975679812558
+  },
+  {
+   "freesound_id": "361028",
+   "url": "https://freesound.org/s/361028/",
+   "title": "mangotree01mushino.wav",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9969064421981357
+  },
+  {
+   "freesound_id": "399197",
+   "url": "https://freesound.org/s/399197/",
+   "title": "Marimba1 Classic Ascending",
+   "labels": "Ringtone|Marimba_and_xylophone|Synthesizer",
+   "true": "music",
+   "predicted": "alarm",
+   "confidence": 0.9969000658564102
+  },
+  {
+   "freesound_id": "418785",
+   "url": "https://freesound.org/s/418785/",
+   "title": "mushino packup01.mp3",
+   "labels": "Male_singing",
+   "true": "music",
+   "predicted": "voices",
+   "confidence": 0.9962537515961483
+  },
+  {
+   "freesound_id": "324423",
+   "url": "https://freesound.org/s/324423/",
+   "title": "ringtone3-freesound.wav",
+   "labels": "Ringtone|Piano|Synthesizer",
+   "true": "alarm",
+   "predicted": "music",
+   "confidence": 0.9961876111981035
+  },
+  {
+   "freesound_id": "316956",
+   "url": "https://freesound.org/s/316956/",
+   "title": "Pencil Tap on Table",
+   "labels": "Tap",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9961399591497218
+  },
+  {
+   "freesound_id": "341870",
+   "url": "https://freesound.org/s/341870/",
+   "title": "Vibrieren.wav",
+   "labels": "Cellphone_buzz_and_vibrating_alert",
+   "true": "other",
+   "predicted": "alarm",
+   "confidence": 0.9959940556977537
+  },
+  {
+   "freesound_id": "157150",
+   "url": "https://freesound.org/s/157150/",
+   "title": "Deckel_Med_1.wav",
+   "labels": "Dishes_and_pots_and_pans",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9958690801417596
+  },
+  {
+   "freesound_id": "17012",
+   "url": "https://freesound.org/s/17012/",
+   "title": "hammering 2.wav",
+   "labels": "Hammer",
+   "true": "construction",
+   "predicted": "other",
+   "confidence": 0.9958644706862949
+  },
+  {
+   "freesound_id": "171679",
+   "url": "https://freesound.org/s/171679/",
+   "title": "more phoney phone tone.wav",
+   "labels": "Telephone_dialing_and_DTMF",
+   "true": "other",
+   "predicted": "alarm",
+   "confidence": 0.9956573984515051
+  },
+  {
+   "freesound_id": "90656",
+   "url": "https://freesound.org/s/90656/",
+   "title": "Deep Wok Lid Gong.wav",
+   "labels": "Dishes_and_pots_and_pans",
+   "true": "other",
+   "predicted": "music",
+   "confidence": 0.9955405565730334
+  },
+  {
+   "freesound_id": "131200",
+   "url": "https://freesound.org/s/131200/",
+   "title": "Socket Wrench",
+   "labels": "Ratchet_and_pawl|Tools",
+   "true": "construction",
+   "predicted": "other",
+   "confidence": 0.9950211077942127
+  },
+  {
+   "freesound_id": "112564",
+   "url": "https://freesound.org/s/112564/",
+   "title": "piano F Major chord.4th octave.wav",
+   "labels": "Piano",
+   "true": "music",
+   "predicted": "traffic",
+   "confidence": 0.9945968342645047
+  }
+ ],
+ "fsd50k_confident_errors_by_pair": [
+  {
+   "true": "music",
+   "predicted": "other",
+   "clips": 174
+  },
+  {
+   "true": "other",
+   "predicted": "music",
+   "clips": 144
+  },
+  {
+   "true": "construction",
+   "predicted": "other",
+   "clips": 117
+  },
+  {
+   "true": "other",
+   "predicted": "traffic",
+   "clips": 108
+  },
+  {
+   "true": "other",
+   "predicted": "voices",
+   "clips": 96
+  },
+  {
+   "true": "traffic",
+   "predicted": "other",
+   "clips": 67
+  },
+  {
+   "true": "voices",
+   "predicted": "other",
+   "clips": 62
+  },
+  {
+   "true": "music",
+   "predicted": "voices",
+   "clips": 57
+  },
+  {
+   "true": "other",
+   "predicted": "construction",
+   "clips": 56
+  },
+  {
+   "true": "alarm",
+   "predicted": "music",
+   "clips": 32
+  },
+  {
+   "true": "other",
+   "predicted": "alarm",
+   "clips": 30
+  },
+  {
+   "true": "music",
+   "predicted": "alarm",
+   "clips": 25
+  }
+ ],
+ "fsd50k_errors": {
+  "clips": 8167,
+  "wrong": 1339,
+  "wrong_and_answered": 1124,
+  "wrong_and_not_sure": 215
+ },
+ "fsd50k_accuracy_by_clip_licence": {
+  "CC-BY-3.0": {
+   "clips": 2772,
+   "accuracy": 0.8246753246753247
+  },
+  "CC-BY-NC-3.0": {
+   "clips": 1114,
+   "accuracy": 0.8285457809694794
+  },
+  "CC-Sampling+-1.0": {
+   "clips": 332,
+   "accuracy": 0.8554216867469879
+  },
+  "CC0-1.0": {
+   "clips": 3949,
+   "accuracy": 0.8445175993922512
+  }
+ },
+ "esc50_recall_by_source_label": [
+  {
+   "category": "construction",
+   "source_label": "chainsaw",
+   "clips": 40,
+   "recall": 0.25,
+   "predicted": {
+    "traffic": 14,
+    "construction": 10,
+    "other": 9
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "hand_saw",
+   "clips": 40,
+   "recall": 0.425,
+   "predicted": {
+    "other": 19,
+    "construction": 17,
+    "dog": 1
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "car_horn",
+   "clips": 40,
+   "recall": 0.425,
+   "predicted": {
+    "traffic": 17,
+    "other": 13,
+    "music": 7
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "engine",
+   "clips": 40,
+   "recall": 0.75,
+   "predicted": {
+    "traffic": 30,
+    "other": 8,
+    "construction": 1
+   }
+  },
+  {
+   "category": "dog",
+   "source_label": "dog",
+   "clips": 40,
+   "recall": 0.85,
+   "predicted": {
+    "dog": 34,
+    "voices": 3,
+    "other": 3
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "laughing",
+   "clips": 40,
+   "recall": 0.925,
+   "predicted": {
+    "voices": 37,
+    "other": 3
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "crying_baby",
+   "clips": 40,
+   "recall": 0.825,
+   "predicted": {
+    "voices": 33,
+    "other": 6,
+    "dog": 1
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "clock_alarm",
+   "clips": 40,
+   "recall": 0.75,
+   "predicted": {
+    "alarm": 30,
+    "other": 8,
+    "music": 2
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "siren",
+   "clips": 40,
+   "recall": 0.575,
+   "predicted": {
+    "alarm": 23,
+    "music": 13,
+    "other": 2
+   }
+  },
+  {
+   "category": "aircraft",
+   "source_label": "airplane",
+   "clips": 40,
+   "recall": 0.475,
+   "predicted": {
+    "aircraft": 19,
+    "traffic": 16,
+    "other": 3
+   }
+  },
+  {
+   "category": "aircraft",
+   "source_label": "helicopter",
+   "clips": 40,
+   "recall": 0.275,
+   "predicted": {
+    "traffic": 24,
+    "aircraft": 11,
+    "other": 5
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "chirping_birds",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "traffic": 1,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "vacuum_cleaner",
+   "clips": 40,
+   "recall": 0.475,
+   "predicted": {
+    "other": 19,
+    "traffic": 10,
+    "construction": 7
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "thunderstorm",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "door_wood_knock",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "can_opening",
+   "clips": 40,
+   "recall": 0.975,
+   "predicted": {
+    "other": 39,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "crow",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "fireworks",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "mouse_click",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "construction": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "pouring_water",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "train",
+   "clips": 40,
+   "recall": 0.85,
+   "predicted": {
+    "other": 34,
+    "aircraft": 4,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "sheep",
+   "clips": 40,
+   "recall": 0.9,
+   "predicted": {
+    "other": 36,
+    "traffic": 2,
+    "voices": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "water_drops",
+   "clips": 40,
+   "recall": 0.9,
+   "predicted": {
+    "other": 36,
+    "music": 2,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "church_bells",
+   "clips": 40,
+   "recall": 0.125,
+   "predicted": {
+    "music": 33,
+    "other": 5,
+    "traffic": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "keyboard_typing",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "wind",
+   "clips": 40,
+   "recall": 0.7,
+   "predicted": {
+    "other": 28,
+    "traffic": 11,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "footsteps",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "frog",
+   "clips": 40,
+   "recall": 0.975,
+   "predicted": {
+    "other": 39,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "cow",
+   "clips": 40,
+   "recall": 0.575,
+   "predicted": {
+    "other": 23,
+    "traffic": 8,
+    "music": 4
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "brushing_teeth",
+   "clips": 40,
+   "recall": 0.975,
+   "predicted": {
+    "other": 39,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "crackling_fire",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "traffic": 1,
+    "voices": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "drinking_sipping",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "voices": 1,
+    "dog": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "rain",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "insects",
+   "clips": 40,
+   "recall": 0.675,
+   "predicted": {
+    "other": 27,
+    "traffic": 6,
+    "music": 5
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "hen",
+   "clips": 40,
+   "recall": 0.45,
+   "predicted": {
+    "voices": 19,
+    "other": 18,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "breathing",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "voices": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "coughing",
+   "clips": 40,
+   "recall": 0.8,
+   "predicted": {
+    "other": 32,
+    "voices": 8
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "glass_breaking",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "snoring",
+   "clips": 40,
+   "recall": 0.925,
+   "predicted": {
+    "other": 37,
+    "voices": 1,
+    "traffic": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "toilet_flush",
+   "clips": 40,
+   "recall": 1.0,
+   "predicted": {
+    "other": 40
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "pig",
+   "clips": 40,
+   "recall": 0.75,
+   "predicted": {
+    "other": 30,
+    "dog": 5,
+    "voices": 5
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "washing_machine",
+   "clips": 40,
+   "recall": 0.5,
+   "predicted": {
+    "other": 20,
+    "traffic": 18,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "clock_tick",
+   "clips": 40,
+   "recall": 0.975,
+   "predicted": {
+    "other": 39,
+    "construction": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "sneezing",
+   "clips": 40,
+   "recall": 0.825,
+   "predicted": {
+    "other": 33,
+    "voices": 6,
+    "music": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "rooster",
+   "clips": 40,
+   "recall": 0.875,
+   "predicted": {
+    "other": 35,
+    "voices": 3,
+    "dog": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "sea_waves",
+   "clips": 40,
+   "recall": 0.95,
+   "predicted": {
+    "other": 38,
+    "traffic": 1,
+    "aircraft": 1
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "cat",
+   "clips": 40,
+   "recall": 0.8,
+   "predicted": {
+    "other": 32,
+    "voices": 6,
+    "music": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "door_wood_creaks",
+   "clips": 40,
+   "recall": 0.9,
+   "predicted": {
+    "other": 36,
+    "music": 2,
+    "construction": 2
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "crickets",
+   "clips": 40,
+   "recall": 0.975,
+   "predicted": {
+    "other": 39,
+    "music": 1
+   }
+  }
+ ],
+ "esc50_by_uploader_overlap": {
+  "uploader_also_in_fit_set": {
+   "clips": 952,
+   "accuracy": 0.8151260504201681,
+   "macro_f1": 0.6966840989747818
+  },
+  "uploader_never_seen": {
+   "clips": 1008,
+   "accuracy": 0.7807539682539683,
+   "macro_f1": 0.5706910164447108
+  }
+ },
+ "urbansound8k_recall_by_source_label": [
+  {
+   "category": "construction",
+   "source_label": "jackhammer",
+   "clips": 1000,
+   "recall": 0.196,
+   "predicted": {
+    "other": 434,
+    "traffic": 332,
+    "construction": 196
+   }
+  },
+  {
+   "category": "construction",
+   "source_label": "drilling",
+   "clips": 1000,
+   "recall": 0.317,
+   "predicted": {
+    "other": 469,
+    "construction": 317,
+    "traffic": 147
+   }
+  },
+  {
+   "category": "music",
+   "source_label": "street_music",
+   "clips": 1000,
+   "recall": 0.44,
+   "predicted": {
+    "music": 440,
+    "other": 352,
+    "voices": 120
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "engine_idling",
+   "clips": 1000,
+   "recall": 0.576,
+   "predicted": {
+    "traffic": 576,
+    "other": 361,
+    "aircraft": 30
+   }
+  },
+  {
+   "category": "traffic",
+   "source_label": "car_horn",
+   "clips": 429,
+   "recall": 0.3682983682983683,
+   "predicted": {
+    "traffic": 158,
+    "music": 132,
+    "other": 116
+   }
+  },
+  {
+   "category": "dog",
+   "source_label": "dog_bark",
+   "clips": 1000,
+   "recall": 0.551,
+   "predicted": {
+    "dog": 551,
+    "other": 346,
+    "voices": 64
+   }
+  },
+  {
+   "category": "voices",
+   "source_label": "children_playing",
+   "clips": 1000,
+   "recall": 0.392,
+   "predicted": {
+    "other": 553,
+    "voices": 392,
+    "traffic": 31
+   }
+  },
+  {
+   "category": "alarm",
+   "source_label": "siren",
+   "clips": 929,
+   "recall": 0.5199138858988159,
+   "predicted": {
+    "alarm": 483,
+    "other": 198,
+    "traffic": 139
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "air_conditioner",
+   "clips": 1000,
+   "recall": 0.547,
+   "predicted": {
+    "other": 547,
+    "traffic": 294,
+    "music": 58
+   }
+  },
+  {
+   "category": "other",
+   "source_label": "gun_shot",
+   "clips": 374,
+   "recall": 0.9679144385026738,
+   "predicted": {
+    "other": 362,
+    "music": 7,
+    "construction": 3
+   }
+  }
+ ],
+ "urbansound8k_by_salience": {
+  "foreground": {
+   "clips": 5702,
+   "accuracy": 0.5298141003156787,
+   "macro_f1": 0.6094051521126448,
+   "not_sure": 0.11557348298842511
+  },
+  "background": {
+   "clips": 3030,
+   "accuracy": 0.33036303630363034,
+   "macro_f1": 0.31164776770821107,
+   "not_sure": 0.13927392739273928
+  }
+ },
+ "urbansound8k_confusion": [
+  [
+   513,
+   42,
+   479,
+   2,
+   10,
+   4,
+   47,
+   903
+  ],
+  [
+   5,
+   440,
+   64,
+   1,
+   120,
+   11,
+   7,
+   352
+  ],
+  [
+   15,
+   140,
+   734,
+   0,
+   10,
+   13,
+   40,
+   477
+  ],
+  [
+   4,
+   14,
+   13,
+   551,
+   64,
+   2,
+   6,
+   346
+  ],
+  [
+   2,
+   0,
+   31,
+   1,
+   392,
+   1,
+   20,
+   553
+  ],
+  [
+   0,
+   53,
+   139,
+   2,
+   53,
+   483,
+   1,
+   198
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   21,
+   65,
+   295,
+   0,
+   32,
+   0,
+   52,
+   909
+  ]
+ ]
+}

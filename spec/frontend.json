@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sample_rate": 16000,
+  "resampler": {
+    "zero_crossings": 32,
+    "rolloff": 0.95,
+    "window": "blackman-harris-4",
+    "window_coefficients": [0.35875, 0.48829, 0.14128, 0.01168]
+  },
+  "frame_length": 1024,
+  "hop_length": 320,
+  "frame_window": "hann-periodic",
+  "n_mels": 64,
+  "f_min": 40.0,
+  "f_max": 7000.0,
+  "mel_scale": "htk",
+  "frames_per_window": 96,
+  "window_samples": 31424,
+  "window_hop_frames": 48,
+  "log_floor": 1e-5,
+  "mean_floor": 1e-30,
+  "silence_mean_mel_power": 5e-5
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      No connect-src, and default-src is 'none': the browser refuses fetch, XHR,
+      WebSocket, EventSource and sendBeacon from this page. The model and the
+      WebAssembly runtime are loaded as scripts from this origin, so nothing
+      here needs a connection. 'wasm-unsafe-eval' lets WebAssembly compile; it
+      does not allow eval(). worker-src allows blob: because a worker made from
+      a blob inherits this policy and one made from a URL does not.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>noise-kind: what kind of noise is that</title>
+    <meta
+      name="description"
+      content="A small sound classifier that runs in this page. It says whether a noise is construction, music, traffic, a dog, voices, an alarm or an aircraft. No audio leaves the device."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>noise-kind</h1>
+        <p class="lede">
+          A quarter-megabyte model that listens to two seconds of sound and says what kind of noise
+          it is. It runs in this page. No audio leaves your device.
+        </p>
+      </header>
+
+      <p id="status" role="status">Loading the model…</p>
+
+      <section aria-labelledby="h-clips">
+        <h2 id="h-clips">Try a clip</h2>
+        <p class="hint">
+          Seven real recordings (public domain, from the test set, so the model never trained on
+          them) and three I synthesise in the page.
+        </p>
+        <div id="clips" class="chips"></div>
+        <label class="check">
+          <input type="checkbox" id="muffle" />
+          Muffle it first, as if through a wall (low-pass at 400 Hz with a noise floor)
+        </label>
+        <label class="check">
+          <input type="checkbox" id="play" checked />
+          Play the clip
+        </label>
+      </section>
+
+      <section aria-labelledby="h-mic">
+        <h2 id="h-mic">Or use your microphone</h2>
+        <p class="hint">
+          The sound is analysed here and thrown away two seconds later. Nothing is recorded, stored
+          or sent. This page is not able to make network requests: see
+          <a href="#privacy">how that is enforced</a>.
+        </p>
+        <button type="button" id="mic" disabled>Start listening</button>
+        <p id="mic-banner" class="banner" hidden>
+          <strong>The microphone is on.</strong> Audio stays in this tab.
+          <span id="mic-settings"></span>
+        </p>
+      </section>
+
+      <section aria-labelledby="h-result" id="result" hidden>
+        <h2 id="h-result">What it heard</h2>
+        <p class="verdict" aria-live="polite" aria-atomic="true">
+          <span id="label"></span>
+          <span id="confidence"></span>
+        </p>
+        <p id="detail" class="hint"></p>
+        <table class="bars">
+          <caption>
+            Calibrated probability of each category. The line marks the “not sure” threshold.
+          </caption>
+          <tbody id="bars"></tbody>
+        </table>
+        <p id="timing" class="hint"></p>
+      </section>
+
+      <section aria-labelledby="h-limits">
+        <h2 id="h-limits">What to make of the answer</h2>
+        <ul>
+          <li>
+            It was tested on clean recordings made close to the source. A phone on a bedside table,
+            with a wall in between, is harder. How much harder on real phones is not measured.
+          </li>
+          <li>
+            “Not sure” is an answer. When the calibrated confidence is under the threshold the model
+            says so, and it will still sometimes be confidently wrong.
+          </li>
+          <li>
+            It names a kind of sound. It does not know who or what made it, and it is not evidence
+            of anything.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-privacy" id="privacy">
+        <h2 id="h-privacy">How “nothing leaves” is enforced</h2>
+        <ul>
+          <li>
+            The page’s Content Security Policy grants no <code>connect-src</code>. The browser
+            blocks every fetch, XHR, WebSocket and beacon the page attempts.
+          </li>
+          <li>
+            The model and the WebAssembly runtime ship as scripts from this origin. After the page
+            has loaded, it requests nothing. A test records every request in Chromium, Firefox and
+            WebKit and fails if there is one.
+          </li>
+          <li>
+            The classifier runs in a worker. A worker loaded from a URL would not inherit this
+            page’s policy, so it is started from a blob, which does. As it finishes loading it tries
+            one request to this site, and the status line above says whether the browser refused it.
+            Then it removes its own network functions as well.
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          <a href="https://github.com/ACHultman/noise-kind">Source, results and model card</a>
+          · Code MIT · Model weights CC BY 4.0 · <span id="version"></span>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

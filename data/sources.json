@@ -1,0 +1,98 @@
+{
+  "fsd50k": {
+    "title": "FSD50K",
+    "citation": "E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. FSD50K: an Open Dataset of Human-Labeled Sound Events. IEEE/ACM TASLP 30, 2022.",
+    "record": "https://zenodo.org/records/4060432",
+    "dataset_licence": "CC BY 4.0",
+    "clip_licences": "Per clip, in FSD50K.metadata: CC0 1.0, CC BY 3.0, CC BY-NC 3.0 or CC Sampling+ 1.0",
+    "use": "training (CC0 and CC BY clips only), validation, in-distribution test",
+    "base_url": "https://zenodo.org/records/4060432/files/",
+    "files": [
+      {
+        "name": "FSD50K.dev_audio.z01",
+        "bytes": 3221225472,
+        "md5": "faa7cf4cc076fc34a44a479a5ed862a3"
+      },
+      {
+        "name": "FSD50K.dev_audio.z02",
+        "bytes": 3221225472,
+        "md5": "8f9b66153e68571164fb1315d00bc7bc"
+      },
+      {
+        "name": "FSD50K.dev_audio.z03",
+        "bytes": 3221225472,
+        "md5": "1196ef47d267a993d30fa98af54b7159"
+      },
+      {
+        "name": "FSD50K.dev_audio.z04",
+        "bytes": 3221225472,
+        "md5": "d088ac4e11ba53daf9f7574c11cccac9"
+      },
+      {
+        "name": "FSD50K.dev_audio.z05",
+        "bytes": 3221225472,
+        "md5": "81356521aa159accd3c35de22da28c7f"
+      },
+      {
+        "name": "FSD50K.dev_audio.zip",
+        "bytes": 2306663327,
+        "md5": "c480d119b8f7a7e32fdb58f3ea4d6c5a"
+      },
+      {
+        "name": "FSD50K.eval_audio.z01",
+        "bytes": 3221225472,
+        "md5": "3090670eaeecc013ca1ff84fe4442aeb"
+      },
+      {
+        "name": "FSD50K.eval_audio.zip",
+        "bytes": 3037675767,
+        "md5": "6fa47636c3a3ad5c7dfeba99f2637982"
+      },
+      {
+        "name": "FSD50K.ground_truth.zip",
+        "bytes": 334701,
+        "md5": "ca27382c195e37d2269c4c866dd73485"
+      },
+      {
+        "name": "FSD50K.metadata.zip",
+        "bytes": 6700838,
+        "md5": "b9ea0c829a411c1d42adb9da539ed237"
+      },
+      { "name": "FSD50K.doc.zip", "bytes": 6984, "md5": "3516162b82dc2945d3e7feba0904e800" }
+    ]
+  },
+  "esc50": {
+    "title": "ESC-50",
+    "citation": "K. J. Piczak. ESC: Dataset for Environmental Sound Classification. ACM Multimedia, 2015.",
+    "record": "https://github.com/karolpiczak/ESC-50",
+    "dataset_licence": "CC BY-NC 3.0",
+    "clip_licences": "Per clip, in the repository's LICENSE file",
+    "use": "evaluation only; never used to fit, select or calibrate the model",
+    "base_url": "https://github.com/karolpiczak/ESC-50/archive/",
+    "files": [
+      {
+        "name": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6.zip",
+        "save_as": "ESC-50-master.zip",
+        "bytes": 645832161,
+        "sha256": "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f",
+        "note": "GitHub builds this archive on request. If the checksum ever differs, compare audio/ file by file against data/manifests/esc50.csv, which records a SHA-256 for every clip."
+      }
+    ]
+  },
+  "urbansound8k": {
+    "title": "UrbanSound8K",
+    "citation": "J. Salamon, C. Jacoby, J. P. Bello. A Dataset and Taxonomy for Urban Sound Research. ACM Multimedia, 2014.",
+    "record": "https://zenodo.org/records/1203745",
+    "dataset_licence": "CC BY-NC 3.0 according to the README inside the archive; the Zenodo record says CC BY-NC 4.0. Non-commercial either way.",
+    "clip_licences": "Not shipped per clip; the source recordings are on Freesound under their own licences",
+    "use": "evaluation only; never used to fit, select or calibrate the model",
+    "base_url": "https://zenodo.org/records/1203745/files/",
+    "files": [
+      {
+        "name": "UrbanSound8K.tar.gz",
+        "bytes": 6023741708,
+        "md5": "9aa69802bbf37fb986f71ec1483a196e"
+      }
+    ]
+  }
+}

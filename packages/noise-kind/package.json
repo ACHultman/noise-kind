@@ -1,0 +1,55 @@
+{
+  "name": "noise-kind",
+  "version": "0.1.0",
+  "description": "Says what kind of noise a short recording is (construction, music, traffic, dog, voices, alarm, aircraft, other). Runs on the device with onnxruntime.",
+  "license": "MIT",
+  "author": "Adam Hultman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ACHultman/noise-kind.git",
+    "directory": "packages/noise-kind"
+  },
+  "homepage": "https://achultman.github.io/noise-kind/",
+  "bugs": "https://github.com/ACHultman/noise-kind/issues",
+  "keywords": [
+    "audio",
+    "sound-classification",
+    "environmental-sound",
+    "onnx",
+    "on-device",
+    "noise"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./frontend": {
+      "types": "./dist/frontend.d.ts",
+      "default": "./dist/frontend.js"
+    }
+  },
+  "files": [
+    "dist",
+    "model",
+    "README.md",
+    "LICENSE",
+    "MODEL_LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "onnxruntime-common": ">=1.20"
+  },
+  "peerDependenciesMeta": {
+    "onnxruntime-common": {
+      "optional": true
+    }
+  }
+}

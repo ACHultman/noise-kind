@@ -1,0 +1,39 @@
+{
+ "export_max_abs_logit_error": 4.0531158447265625e-06,
+ "fp32": {
+  "bytes": 736021,
+  "val_macro_f1": 0.5593271286145473
+ },
+ "candidates": {
+  "minmax": {
+   "bytes": 245952,
+   "val_macro_f1": 0.5644434092664683,
+   "window_top1_agreement_with_fp32": 0.9831417313238818
+  },
+  "percentile": {
+   "bytes": 245952,
+   "val_macro_f1": 0.5613873942484956,
+   "window_top1_agreement_with_fp32": 0.984807247024414
+  },
+  "entropy": {
+   "bytes": 245952,
+   "val_macro_f1": 0.5644434092664683,
+   "window_top1_agreement_with_fp32": 0.9831417313238818
+  }
+ },
+ "chosen": "minmax",
+ "int8": {
+  "bytes": 245952,
+  "ops": [
+   "Add",
+   "Conv",
+   "DequantizeLinear",
+   "Div",
+   "Flatten",
+   "Gemm",
+   "GlobalAveragePool",
+   "QuantizeLinear",
+   "Sub"
+  ]
+ }
+}

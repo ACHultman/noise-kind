@@ -1,0 +1,25 @@
+{
+  "name": "noise-kind",
+  "version": "0.1.0",
+  "variant": "fp32",
+  "file": "noise-kind.fp32.onnx",
+  "bytes": 736021,
+  "sha256": "a71d0fb8598e4f82695fae17a44baed69da9d86b722c5cec14dac384d8ec472a",
+  "frontend_version": 1,
+  "labels": [
+    "construction",
+    "music",
+    "traffic",
+    "dog",
+    "voices",
+    "alarm",
+    "aircraft",
+    "other"
+  ],
+  "temperature": 0.6724,
+  "threshold": 0.4928,
+  "input": "log_mel",
+  "output": "logits",
+  "licence": "CC-BY-4.0",
+  "attribution": "https://github.com/ACHultman/noise-kind/blob/main/data/manifests/ATTRIBUTION.csv"
+}

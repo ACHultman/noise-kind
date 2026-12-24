@@ -1,0 +1,86 @@
+[
+  {
+    "id": "construction",
+    "file": "construction.wav",
+    "title": "Construction",
+    "credit": "Freesound 164247 by soniktec, CC0",
+    "freesound_id": "164247",
+    "uploader": "soniktec",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/164247/",
+    "fsd50k_labels": "Hammer",
+    "candidates": 23
+  },
+  {
+    "id": "music",
+    "file": "music.wav",
+    "title": "Music",
+    "credit": "Freesound 349201 by Hotlavaman, CC0",
+    "freesound_id": "349201",
+    "uploader": "Hotlavaman",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/349201/",
+    "fsd50k_labels": "Vibraphone",
+    "candidates": 197
+  },
+  {
+    "id": "traffic",
+    "file": "traffic.wav",
+    "title": "Traffic",
+    "credit": "Freesound 380320 by zombiechick, CC0",
+    "freesound_id": "380320",
+    "uploader": "zombiechick",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/380320/",
+    "fsd50k_labels": "Door|Bus",
+    "candidates": 45
+  },
+  {
+    "id": "dog",
+    "file": "dog.wav",
+    "title": "Dog",
+    "credit": "Freesound 260773 by iccleste, CC0",
+    "freesound_id": "260773",
+    "uploader": "iccleste",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/260773/",
+    "fsd50k_labels": "Bark",
+    "candidates": 9
+  },
+  {
+    "id": "voices",
+    "file": "voices.wav",
+    "title": "Voices",
+    "credit": "Freesound 340355 by daehedon, CC0",
+    "freesound_id": "340355",
+    "uploader": "daehedon",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/340355/",
+    "fsd50k_labels": "Applause",
+    "candidates": 89
+  },
+  {
+    "id": "alarm",
+    "file": "alarm.wav",
+    "title": "Alarm",
+    "credit": "Freesound 70938 by guitarguy1985, CC0",
+    "freesound_id": "70938",
+    "uploader": "guitarguy1985",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/70938/",
+    "fsd50k_labels": "Police_car_(siren)",
+    "candidates": 31
+  },
+  {
+    "id": "aircraft",
+    "file": "aircraft.wav",
+    "title": "Aircraft",
+    "credit": "Freesound 333821 by wmquincy101, CC0",
+    "freesound_id": "333821",
+    "uploader": "wmquincy101",
+    "licence": "CC0-1.0",
+    "url": "https://freesound.org/s/333821/",
+    "fsd50k_labels": "Helicopter",
+    "candidates": 2
+  }
+]

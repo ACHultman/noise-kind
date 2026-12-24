@@ -1,0 +1,58 @@
+{
+ "fsd50k": {
+  "clips": {
+   "train": 36796,
+   "val": 4170,
+   "test": 10231
+  },
+  "ids_in_two_splits": 0,
+  "uploaders": {
+   "train": 3647,
+   "val": 2226,
+   "test": 2297
+  },
+  "uploaders_in_dev_and_test": 0,
+  "uploaders_in_train_and_val": 926,
+  "val_clips_from_uploaders_also_in_train": 2379,
+  "calibration_clips": 1302,
+  "calibration_uploaders_also_in_train": 0
+ },
+ "esc50": {
+  "clips": 2000,
+  "source_recordings": 1524,
+  "sources_with_more_than_one_clip": 319,
+  "sources_in_more_than_one_fold": 4
+ },
+ "urbansound8k": {
+  "clips": 8732,
+  "source_recordings": 1297,
+  "sources_with_more_than_one_clip": 1010,
+  "sources_in_more_than_one_fold": 5
+ },
+ "across_datasets": {
+  "fsd50k_dev_clips_that_are_esc50_sources": 425,
+  "fsd50k_dev_clips_that_are_urbansound8k_sources": 334,
+  "fsd50k_dev_clips_excluded_for_this": 721,
+  "of_those_still_in_fit": 0,
+  "esc50_sources_also_in_urbansound8k": 94,
+  "esc50_clips_whose_uploader_has_fit_clips": 975
+ },
+ "identical_files": {
+  "fit_files_with_a_test_file_checksum": 0
+ },
+ "near_duplicates": {
+  "threshold_rms_log_mel": 0.05,
+  "pairs_found_among_current_fit_clips": 0,
+  "fit_clips_already_excluded_by_data/near_duplicates.csv": 9
+ },
+ "licences_of_fit_clips": {
+  "CC0-1.0": 13661,
+  "CC-BY-3.0": 18301
+ },
+ "licences_of_all_dev_clips": {
+  "CC-Sampling+-1.0": 1374,
+  "CC-BY-NC-3.0": 4616,
+  "CC0-1.0": 14959,
+  "CC-BY-3.0": 20017
+ }
+}

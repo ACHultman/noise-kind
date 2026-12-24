@@ -1,0 +1,44 @@
+{
+  "name": "noise-kind-repo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A small environmental-sound classifier that runs in the browser. Python trains it; this is the TypeScript side.",
+  "license": "MIT",
+  "author": "Adam Hultman",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/noise-kind"
+  ],
+  "scripts": {
+    "sync-spec": "node scripts/sync-spec.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node scripts/sync-spec.mjs --check && eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "build:pkg": "npm run build -w packages/noise-kind",
+    "build:web": "node web/build.mjs",
+    "build": "npm run build:pkg && npm run build:web",
+    "preview": "node web/serve.mjs",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install --with-deps chromium firefox webkit",
+    "bench": "playwright test --config playwright.bench.config.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.19.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "onnxruntime-node": "1.31.1",
+    "onnxruntime-web": "1.31.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

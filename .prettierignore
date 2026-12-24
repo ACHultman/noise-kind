@@ -1,0 +1,16 @@
+# Written by scripts; their formatting is the script's.
+eval/results
+eval/figures
+data
+spec/frontend.json
+tests/fixtures
+packages/noise-kind/model
+packages/noise-kind/src/spec.ts
+web/clips
+web/dist
+**/dist
+uv.lock
+package-lock.json
+.venv
+test-results
+playwright-report
