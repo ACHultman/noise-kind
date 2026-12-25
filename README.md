@@ -1,5 +1,7 @@
 # noise-kind
 
+[![CI](https://github.com/ACHultman/noise-kind/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/noise-kind/actions/workflows/ci.yml)
+
 A small model that listens to two seconds of sound and says what kind of noise it is: construction, music, traffic, a dog, voices, an alarm, an aircraft, or something else. I trained it from scratch for my noise diary app, [noise-log](https://github.com/ACHultman/noise-log), so the app can suggest a category without any audio leaving the phone.
 
 **[Try it in your browser](https://achultman.github.io/noise-kind/)**. The model is a quarter of a megabyte. The page cannot make network requests once it has loaded, and a test proves it.
