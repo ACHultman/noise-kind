@@ -103,9 +103,14 @@ def main() -> None:
         best = None
         for name, method in (("minmax", CalibrationMethod.MinMax), ("percentile", CalibrationMethod.Percentile), ("entropy", CalibrationMethod.Entropy)):
             out = Path(tmp) / f"{name}.onnx"
+            # reduce_range: weights use 7 of their 8 bits. On x86 without VNNI, onnxruntime multiplies
+            # unsigned activations by signed weights with an instruction (VPMADDUBSW) that saturates
+            # at 16 bits, and full-range weights overflow it. Measured on an AVX2-only CPU: the
+            # full-range export moved probabilities by up to 0.78 and changed 3 of 17 answers.
+            # With 7-bit weights the answers match arm64 and WebAssembly to 1e-16. See CHANGELOG.
             quantize_static(
                 str(pre), str(out), Reader(calib_windows), quant_format=QuantFormat.QDQ, per_channel=True,
-                activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, calibrate_method=method,
+                activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, reduce_range=True, calibrate_method=method,
             )
             f, logits = val_scores(out)
             agree = float((logits.argmax(1) == logits_ref.argmax(1)).mean())
@@ -116,7 +121,7 @@ def main() -> None:
         report["chosen"] = best[1]
         int8.write_bytes(best[2])
     onnx.checker.check_model(onnx.load(str(int8)))
-    report["int8"] = {"bytes": int8.stat().st_size, "ops": sorted({n.op_type for n in onnx.load(str(int8)).graph.node})}
+    report["int8"] = {"bytes": int8.stat().st_size, "weights": "signed, 7-bit range (reduce_range), per channel", "activations": "unsigned 8-bit", "ops": sorted({n.op_type for n in onnx.load(str(int8)).graph.node})}
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "export.json").write_text(json.dumps(report, indent=1) + "\n")
     print(f"wrote {fp32.name} ({fp32.stat().st_size} bytes) and {int8.name} ({int8.stat().st_size} bytes), calibration: {best[1]}")

@@ -4,19 +4,19 @@
  "variant": "fp32",
  "runs": 200,
  "classify_ms": {
-  "mean": 5.335,
+  "mean": 5.125,
   "median": 5,
   "p95": 6
  },
  "features_ms": {
-  "mean": 4.395,
+  "mean": 4.135,
   "median": 4,
   "p95": 5
  },
  "model_ms": {
-  "mean": 0.9400000000000004
+  "mean": 0.9900000000000002
  },
- "load_ms": 120,
+ "load_ms": 95,
  "wasm_memory_bytes": 16777216,
  "main_thread_js_heap_bytes": null,
  "model_bytes": 736021,

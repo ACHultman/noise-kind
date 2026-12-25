@@ -6,15 +6,15 @@ A small model that listens to two seconds of sound and says what kind of noise i
 
 |                                                        | Clips | Accuracy | Macro-F1 (95 % interval) |
 | ------------------------------------------------------ | ----: | -------: | -----------------------: |
-| FSD50K eval, the same kind of recordings it trained on | 8,167 |   83.6 % |    62.2 % (59.6 to 64.5) |
-| ESC-50, never seen                                     | 1,960 |   79.7 % |    62.6 % (57.9 to 67.3) |
-| UrbanSound8K, never seen, street recordings            | 8,732 |   46.0 % |    50.2 % (46.7 to 53.7) |
+| FSD50K eval, the same kind of recordings it trained on | 8,167 |   83.7 % |    62.5 % (59.7 to 64.8) |
+| ESC-50, never seen                                     | 1,960 |   80.1 % |    62.8 % (57.8 to 67.9) |
+| UrbanSound8K, never seen, street recordings            | 8,732 |   46.0 % |    50.0 % (46.8 to 53.3) |
 
 Read those with three things in mind.
 
 1. **Every test clip is a clean recording made close to the source.** A phone on a bedside table, with a wall between it and the noise, is a harder problem. I simulated it and the model mostly stops working. I have not measured it on a real phone at all.
 2. **Accuracy flatters it.** Always answering "something else" scores 65.3 % on the first row. Macro-F1 weighs the eight categories equally and is the number to look at.
-3. **It is bad at construction** (F1 26 %), which is the category a noise diary most wants.
+3. **It is bad at construction** (F1 25 %), which is the category a noise diary most wants.
 
 This is a careful measurement of a modest model. The measurement is the part I would defend.
 
@@ -70,13 +70,13 @@ The usual ways to fool yourself with these datasets, and what I checked. The scr
 | UrbanSound8K source recordings whose clips fall in two folds                         | 5, upstream                                                                                                     |
 | ESC-50 clips whose uploader also has training clips                                  | 975 of 2,000, not removed                                                                                       |
 
-The last three rows are worth a sentence each. Both ESC-50 and UrbanSound8K say their folds keep clips from one recording together. That is nearly true: I found 4 and 5 recordings that span two folds. It does not affect me, because I train on neither, but anyone cross-validating on them inherits it. And about half of ESC-50 comes from people who also have recordings in my training set. On that half the model scores 70 % macro-F1; on the other half, 57 %. The smaller number is the fairer one.
+The last three rows are worth a sentence each. Both ESC-50 and UrbanSound8K say their folds keep clips from one recording together. That is nearly true: I found 4 and 5 recordings that span two folds. It does not affect me, because I train on neither, but anyone cross-validating on them inherits it. And about half of ESC-50 comes from people who also have recordings in my training set. On that half the model scores 69 % macro-F1; on the other half, 58 %. The smaller number is the fairer one.
 
 ## Method
 
 **Front end.** Resample to 16 kHz, 64 log-mel bands from 40 Hz to 7 kHz, windows of 1.96 s, each normalised by its own mean power so the answer does not depend on how loud the recording is. It is specified once, in [spec/frontend.md](spec/frontend.md), and implemented twice: Python for training, TypeScript for the browser. Both include the resampler, so nothing depends on a library's resampling filter.
 
-The two are tested against the same ten waveforms. Stated tolerance: 10⁻⁴ in the log-mel features. Measured: the float32 outputs are identical. End to end, front end plus 8-bit model, the browser's probabilities differ from Python's by at most 2.2 × 10⁻¹⁶ on the seven demo clips, in Chromium, Firefox and WebKit.
+The two are tested against the same ten waveforms. Stated tolerance: 10⁻⁴ in the log-mel features. Measured: the float32 outputs are identical. End to end, front end plus 8-bit model, the browser's probabilities differ from Python's by about 10⁻¹⁶ on the seven demo clips, in Chromium, Firefox and WebKit.
 
 **Model.** A depthwise-separable CNN with 184,072 parameters. Trained from scratch for 60 epochs with AdamW, about 8 minutes on an Apple M5 Pro. Augmentation: random crops, other clips mixed in as background, a noise floor, random low-pass and high-pass filters, spectrogram masking. An auxiliary loss on FSD50K's 200 fine labels, thrown away after training. The last epoch is the model: the validation set has 10 to 43 clips of the rare categories, and picking a checkpoint on that would be picking on noise.
 
@@ -96,12 +96,12 @@ All tables with intervals are in [eval/results/RESULTS.md](eval/results/RESULTS.
 | --------------------------------------- | ----------: | ---------: | -----------: |
 | Always "other"                          |       9.9 % |     12.5 % |        3.9 % |
 | Band statistics + logistic regression   |      24.1 % |     24.4 % |       23.4 % |
-| **noise-kind (shipped, 8-bit, 246 kB)** |  **62.2 %** | **62.6 %** |   **50.2 %** |
+| **noise-kind (shipped, 8-bit, 246 kB)** |  **62.5 %** | **62.8 %** |   **50.0 %** |
 | AST + linear probe (86.6 M parameters)  |      69.9 % |     78.8 % |       60.5 % |
 
 Intervals: FSD50K by bootstrap over clips; ESC-50 and UrbanSound8K as a Student-t interval across the datasets' official folds (5 and 10), which I use as separate test samples since nothing is trained on them.
 
-On its own kind of data the small model is 8 points behind a transformer 470 times its size. On other people's data the gap is 10 to 16 points. Pretraining on two million clips buys generality, which is what you would expect.
+On its own kind of data the small model is 7 points behind a transformer 470 times its size. On other people's data the gap is 10 to 16 points. Pretraining on two million clips buys generality, which is what you would expect.
 
 ![F1 per class for the baseline, this model and the reference](eval/figures/per_class.png)
 
@@ -109,14 +109,14 @@ Per category on FSD50K eval:
 
 |              | Clips | Precision | Recall | F1 (95 % interval) |
 | ------------ | ----: | --------: | -----: | -----------------: |
-| construction |   183 |      32 % |   22 % |    26 % (20 to 33) |
+| construction |   183 |      31 % |   21 % |    25 % (19 to 32) |
 | music        | 1,517 |      83 % |   80 % |    82 % (80 to 83) |
-| traffic      |   303 |      50 % |   60 % |    55 % (50 to 59) |
-| dog          |    56 |      66 % |   70 % |    68 % (57 to 77) |
-| voices       |   572 |      73 % |   84 % |    78 % (76 to 81) |
-| alarm        |   147 |      52 % |   52 % |    52 % (45 to 59) |
-| aircraft     |    57 |      50 % |   44 % |    47 % (34 to 58) |
-| other        | 5,332 |      90 % |   89 % |    90 % (89 to 90) |
+| traffic      |   303 |      49 % |   60 % |    54 % (49 to 58) |
+| dog          |    56 |      71 % |   70 % |    70 % (60 to 80) |
+| voices       |   572 |      75 % |   83 % |    79 % (76 to 81) |
+| alarm        |   147 |      51 % |   53 % |    52 % (45 to 59) |
+| aircraft     |    57 |      63 % |   39 % |    48 % (34 to 60) |
+| other        | 5,332 |      90 % |   90 % |    90 % (89 to 90) |
 
 ![Confusion matrix](eval/figures/confusion.png)
 
@@ -126,7 +126,7 @@ Two thirds of construction clips are called "other". A hammer is a series of thu
 
 The model gives a probability, and below a threshold it says "not sure" in place of a category. "Other" is a learned class, and "not sure" is a second way out, for inputs it cannot place.
 
-Temperature scaling halves the calibration error on FSD50K eval, from 7.4 % to 3.7 %.
+Temperature scaling halves the calibration error on FSD50K eval, from 7.0 % to 3.6 %.
 
 ![Reliability diagram and risk-coverage curve](eval/figures/calibration.png)
 
@@ -134,23 +134,25 @@ I chose the threshold by a rule fixed in advance: the lowest confidence at which
 
 |                                         | Answers given | Right when it answers |
 | --------------------------------------- | ------------: | --------------------: |
-| Calibration clips (where it was chosen) |          95 % |                  90 % |
-| FSD50K eval                             |          95 % |                  86 % |
-| ESC-50                                  |          92 % |                  83 % |
-| UrbanSound8K                            |          88 % |                  48 % |
+| Calibration clips (where it was chosen) |          96 % |                  90 % |
+| FSD50K eval                             |          96 % |                  85 % |
+| ESC-50                                  |          94 % |                  82 % |
+| UrbanSound8K                            |          91 % |                  48 % |
 
-It did not hold. Part of that is 1,302 clips being too few to set a threshold: the other two seeds chose 0.57 where this one chose 0.50. Most of it is that calibration belongs to a dataset, not to a model. On street recordings the model is confident and wrong about half the time. The threshold removes 16 % of errors on FSD50K eval and should be thought of as a filter for the worst cases.
+It did not hold. Part of that is 1,302 clips being too few to set a threshold: the other two seeds chose 0.57 where this one chose 0.48. Most of it is that calibration belongs to a dataset, not to a model. On street recordings the model is confident and wrong about half the time. The threshold removes 12 % of errors on FSD50K eval and should be thought of as a filter for the worst cases.
 
 ### Quantisation
 
 |                       |       Float32 | 8-bit (shipped) |
 | --------------------- | ------------: | --------------: |
 | Size                  | 736,021 bytes |   245,952 bytes |
-| FSD50K eval macro-F1  |        62.8 % |          62.2 % |
-| ESC-50 macro-F1       |        62.5 % |          62.6 % |
-| UrbanSound8K macro-F1 |        49.5 % |          50.2 % |
+| FSD50K eval macro-F1  |        62.8 % |          62.5 % |
+| ESC-50 macro-F1       |        62.5 % |          62.8 % |
+| UrbanSound8K macro-F1 |        49.5 % |          50.0 % |
 
-A third of the size for 0.6 points on one set and nothing on the others, all inside the seed-to-seed noise. Static quantisation with per-channel weights, calibrated on 2,000 training windows. The 8-bit model agrees with the float one on 98.3 % of individual windows.
+A third of the size, and no difference I can distinguish from seed-to-seed noise. Static quantisation with per-channel weights, calibrated on 2,000 training windows. The 8-bit model agrees with the float one on 97.7 % of individual windows.
+
+**One trap, caught by CI.** My first 8-bit export used the full signed range for weights. It matched the float model on my Mac and in every browser. Then a CI job landed on an older x86 server (an AMD EPYC 7763: AVX2, no VNNI) and the same file gave different answers: probabilities up to 0.78 away, a different category on 3 of 17 test inputs. onnxruntime's AVX2 kernel multiplies unsigned activations by signed weights with an instruction that saturates at 16 bits, and full-range weights overflow it. Its documentation says so; I had not read that part. The fix is to give weights 7 bits (`reduce_range`). It cost nothing measurable, and the shipped model now gives the same probabilities to 10⁻¹⁶ on arm64, on x86 with and without VNNI, on Windows, and in WebAssembly. A model that is right on your machine and wrong on someone else's, with no error, is the worst kind of bug, and the parity test exists for exactly this.
 
 ## Robustness
 
@@ -158,11 +160,11 @@ I took the FSD50K eval clips, did to each waveform what a phone or a room might 
 
 ![Macro-F1 under each perturbation](eval/figures/robustness.png)
 
-- **Gain** does nothing, by construction. The front end divides the level out. A gain that jumps mid-clip costs under a point. Simulated automatic gain control costs 1 to 3.
-- **Sample rate** from 16 to 48 kHz changes nothing. 8 kHz audio costs 6 points.
+- **Gain** costs under a point, by construction: the front end divides the level out. (What little 30 dB of attenuation costs is quiet windows falling under the silence gate.) A gain that jumps mid-clip costs up to 2 points. Simulated automatic gain control costs 3.
+- **Sample rate** from 16 to 48 kHz changes nothing. 8 kHz audio costs 7 points.
 - **A phone's frequency response** (200 Hz to 6 kHz) costs about a point. A telephone band (300 Hz to 3.4 kHz) costs 4.
-- **Clipping** is free up to 6 dB over full scale and costs 9 points at 20 dB over.
-- **Room noise** is what hurts. Pink noise 10 dB under the sound costs 9 points; at equal level, 23.
+- **Clipping** costs a point at 6 dB over full scale and 10 points at 20 dB over.
+- **Room noise** is what hurts. Pink noise 10 dB under the sound costs 10 points; at equal level, 24.
 
 ### Through a wall
 
@@ -170,13 +172,13 @@ This is the case the app exists for, so I looked harder.
 
 ![Macro-F1 against low-pass corner, with and without a noise floor](eval/figures/wall.png)
 
-A low-pass filter by itself, even at 250 Hz, costs 8 points. That surprised me. The front end normalises level, and the model can evidently still read the rhythm and the low harmonics.
+A low-pass filter by itself, even at 250 Hz, costs 9 points. That surprised me. The front end normalises level, and the model can evidently still read the rhythm and the low harmonics.
 
-But a wall does not only filter. It makes the sound quiet, and then the room's own noise is part of the signal. Add a noise floor 10 dB under the muffled sound and macro-F1 is 36 to 39 %. Make the wall steeper (24 dB per octave at 250 Hz) and it is 23.7 %: construction 0 % recall, aircraft 0 %, dog 2 %, alarm 5 %, voices 15 %, music 44 %.
+But a wall does not only filter. It makes the sound quiet, and then the room's own noise is part of the signal. Add a noise floor 10 dB under the muffled sound and macro-F1 is 36 to 39 %. Make the wall steeper (24 dB per octave at 250 Hz) and it is 23.8 %: construction 0 % recall, aircraft 0 %, dog 2 %, alarm 5 %, voices 15 %, music 45 %.
 
 Music survives best, which fits experience: bass is what gets through walls.
 
-The worrying part is that the model does not know it is struggling. In that worst case it still gives an answer for 96 % of clips, and the answer is "other" 85 % of the time. Its confidence is not a measure of how good the recording was.
+The worrying part is that the model does not know it is struggling. In that worst case it still gives an answer for 97 % of clips, and the answer is "other" 85 % of the time. Its confidence is not a measure of how good the recording was.
 
 These are simulations. A second-order filter and pink noise are a cartoon of a wall and a room. Real ones have resonances, reverberation and a neighbour's television.
 
@@ -186,13 +188,13 @@ The [demo](https://achultman.github.io/noise-kind/) runs the 8-bit model with on
 
 | Engine       | One classification | of which the model | Start-up | WebAssembly memory |
 | ------------ | -----------------: | -----------------: | -------: | -----------------: |
-| Chromium 161 |             5.8 ms |             1.4 ms |   140 ms |             16 MiB |
-| Firefox 162  |             9.1 ms |             1.6 ms |   225 ms |             16 MiB |
-| WebKit 27.2  |             5.9 ms |             1.5 ms |   116 ms |             16 MiB |
+| Chromium 161 |             5.8 ms |             1.4 ms |   150 ms |             16 MiB |
+| Firefox 162  |             9.3 ms |             1.6 ms |   234 ms |             16 MiB |
+| WebKit 27.2  |             5.6 ms |             1.4 ms |   110 ms |             16 MiB |
 
-Mean of 200 runs on 1.96 s of 48 kHz audio, measured with Playwright on an Apple M5 Pro. These are desktop engines on a fast laptop, not phones. Most of the time is the resampler, not the model. The 8-bit model is no faster than the float one in WebAssembly (about 0.4 ms slower); quantising bought size, not speed. The download is dominated by onnxruntime's 14.8 MB WebAssembly runtime, 60 times the size of the model, and the worker holds at least 36 MiB while it runs. Details in [RESULTS.md](eval/results/RESULTS.md#in-the-browser).
+Mean of 200 runs on 1.96 s of 48 kHz audio, measured with Playwright on an Apple M5 Pro. These are desktop engines on a fast laptop, not phones. Most of the time is the resampler, not the model. The 8-bit model is no faster than the float one in WebAssembly (about 0.5 ms slower); quantising bought size, not speed. The download is dominated by onnxruntime's 14.8 MB WebAssembly runtime, 60 times the size of the model, and the worker holds at least 36 MiB while it runs. Details in [RESULTS.md](eval/results/RESULTS.md#in-the-browser).
 
-WebGPU is not used. A 1.4 ms model does not need it.
+WebGPU is not used. A model that runs in 1.4 ms does not need it.
 
 **Nothing leaves.** The page's Content Security Policy has no `connect-src`, so the browser refuses every fetch, XHR, WebSocket and beacon. The model and the WebAssembly runtime are shipped as scripts on the same origin, so the page never needs a connection. A worker loaded from a URL does not inherit a page's `<meta>` policy (I checked: in all three engines it could fetch freely), so the worker is started from a blob, which does. As it finishes loading it tries one request and the page tells you whether the browser refused it. `web/e2e/privacy.spec.ts` records every request in Chromium, Firefox and WebKit and fails if there is one after load.
 
@@ -218,7 +220,7 @@ It is not on npm. The release has a tarball.
 - **Not tested on phones.** Not one test recording is known to come from a phone microphone through a browser. Expect worse than every number above. The [model card](MODEL_CARD.md#what-validating-it-on-phones-would-take) says what a real validation would need.
 - **Not evidence.** It guesses a kind of sound. It does not know who or what made it. Its output does not belong in a complaint as if it were an observation.
 - **Construction and aircraft are weak.** 499 and 88 training clips.
-- **"Traffic" is a catch-all for machinery.** 29 % of UrbanSound8K's air conditioners are called traffic.
+- **"Traffic" is a catch-all for machinery.** 33 % of UrbanSound8K's air conditioners are called traffic.
 - **Confidence is only meaningful on data like the training data,** and does not drop when the input is noisy.
 - **Eight categories.** Footsteps overhead and a neighbour's fan, two of the commonest complaints, are both "other".
 - **One sound at a time.** Mixtures are not measured.

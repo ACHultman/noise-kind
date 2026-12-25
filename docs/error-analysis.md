@@ -6,13 +6,13 @@ The short version: it knows music, speech and barking. It mostly does not know c
 
 ## The size of the problem
 
-On FSD50K's eval set the model is wrong on 1,339 of 8,167 clips. The "not sure" threshold catches 215 of them. The other 1,124 are wrong answers given with confidence above the threshold. So the threshold removes 16 % of the errors. It is a filter for the worst cases, not a guarantee.
+On FSD50K's eval set the model is wrong on 1,331 of 8,167 clips. The "not sure" threshold catches 160 of them. The other 1,171 are wrong answers given with confidence above the threshold. So the threshold removes 12 % of the errors. It is a filter for the worst cases, not a guarantee.
 
-When the model says "not sure", its best guess would have been right 47 % of the time. That is about what "not sure" should mean.
+When the model says "not sure", its best guess would have been right 48 % of the time. That is about what "not sure" should mean.
 
 ## 1. Construction is mostly missed
 
-Recall 22 %. Of 183 construction clips, 123 are called "other".
+Recall 21 %. Of 183 construction clips, 125 are called "other".
 
 | FSD50K label  | Clips | Called construction | Mostly called |
 | ------------- | ----: | ------------------: | ------------- |
@@ -25,11 +25,11 @@ Recall 22 %. Of 183 construction clips, 123 are called "other".
 
 Two causes, and I think the first matters more.
 
-**The category is not one sound.** A hammer is a series of thumps. A thump is also a door, a footstep, a dropped box, and all of those are "other". With two seconds and no context, "hammer" and "knock" are the same signal. The clip `17012`, "hammering 2.wav", is called other at 99.6 %. `244985`, "Repair_metal.wav", is a hammer on metal and is called music at 99.8 %, because a struck metal bar is, acoustically, a percussion instrument. A person tells these apart by knowing where they are.
+**The category is not one sound.** A hammer is a series of thumps. A thump is also a door, a footstep, a dropped box, and all of those are "other". With two seconds and no context, "hammer" and "knock" are the same signal. The clip `17012`, "hammering 2.wav", is called other at 99.6 %. `244985`, "Repair_metal.wav", is a hammer on metal and is called music at 99.9 %, because a struck metal bar is, acoustically, a percussion instrument. A person tells these apart by knowing where they are.
 
 **There is not much of it.** 499 training clips, against 10,479 of music. The clips are also close-miked single tools, not a building site.
 
-The other test sets agree. UrbanSound8K's jackhammer is recognised 20 % of the time and its drilling 32 %. ESC-50's chainsaw 25 %, hand saw 42 %.
+The other test sets agree. UrbanSound8K's jackhammer is recognised 20 % of the time and its drilling 32 %. ESC-50's chainsaw 25 %, hand saw 40 %.
 
 This is the category a noise app most wants. It is the one the model is worst at. If you take one thing from this page, take that.
 
@@ -37,27 +37,27 @@ This is the category a noise app most wants. It is the one the model is worst at
 
 | Sound, test set               | Clips | Called traffic |
 | ----------------------------- | ----: | -------------: |
-| Air conditioner, UrbanSound8K | 1,000 |            294 |
-| Jackhammer, UrbanSound8K      | 1,000 |            332 |
+| Air conditioner, UrbanSound8K | 1,000 |            330 |
+| Jackhammer, UrbanSound8K      | 1,000 |            334 |
 | Washing machine, ESC-50       |    40 |             18 |
 | Helicopter, ESC-50            |    40 |             24 |
-| Airplane, ESC-50              |    40 |             16 |
+| Airplane, ESC-50              |    40 |             18 |
 | Chainsaw, ESC-50              |    40 |             14 |
-| Vacuum cleaner, ESC-50        |    40 |             10 |
-| Microwave oven, FSD50K        |    59 |             17 |
-| Mechanical fan, FSD50K        |    50 |             12 |
+| Vacuum cleaner, ESC-50        |    40 |             11 |
+| Microwave oven, FSD50K        |    59 |             18 |
+| Mechanical fan, FSD50K        |    50 |             15 |
 
-"Traffic" has become the model's word for broadband low-frequency rumble. In a flat, that describes the fridge, the extractor fan, the boiler and the neighbour's air conditioner. I expect "traffic" to be over-reported indoors. The simulated wall does not make this worse in the way I guessed it would: with a low-pass alone the share of answers that are "traffic" rises only from 4.5 % to 7.3 %, and once a noise floor is added everything drifts to "other" instead.
+"Traffic" has become the model's word for broadband low-frequency rumble. In a flat, that describes the fridge, the extractor fan, the boiler and the neighbour's air conditioner. I expect "traffic" to be over-reported indoors. The simulated wall does not make this worse in the way I guessed it would: with a low-pass alone the share of answers that are "traffic" rises only from 4.6 % to 7.7 %, and once a noise floor is added everything drifts to "other" instead.
 
-Aircraft has the same problem from the other side: 44 % recall on FSD50K, and on ESC-50 most helicopters are called traffic. With 88 training clips I would not trust this class at all.
+Aircraft has the same problem from the other side: 39 % recall on FSD50K, and on ESC-50 most helicopters are called traffic. With 88 training clips I would not trust this class at all.
 
 ## 3. Things that ring are called music or alarm
 
-Church bells are labelled "other" in my taxonomy. The model calls 27 of 37 "music" on FSD50K and 33 of 40 on ESC-50. It also sends pot lids (`90656`, "Deep Wok Lid Gong.wav"), a pencil tapped on a table (`316956`), and four hits on a PVC pipe (`321802`, `321805`, `321808`, `321809`) to music, all above 99 %.
+Church bells are labelled "other" in my taxonomy. The model calls 26 of 37 "music" on FSD50K and 33 of 40 on ESC-50. It also sends pot lids (`90656`, "Deep Wok Lid Gong.wav"), a pencil tapped on a table (`316956`), and four hits on a PVC pipe (`321802`, `321805`, `321808`, `321809`) to music, all above 99 %.
 
-In the other direction, phone ringtones are labelled "alarm" and 13 of 32 are called music. `324423` is a ringtone played on a piano. Marimbas are called alarm 8 times in 21, because a marimba is what a phone alarm is made of.
+In the other direction, phone ringtones are labelled "alarm" and 15 of 32 are called music. `324423` is a ringtone played on a piano. Marimbas are called alarm 8 times in 21, because a marimba is what a phone alarm is made of.
 
-Some of these are the model being wrong. Some are the taxonomy being arbitrary: is a church bell music? Is a ringtone? I fixed the mapping before training and did not move it afterwards to make the numbers better. Car horns, for the same tonal reason, go to music 12 times in 27 on FSD50K and 132 times in 429 on UrbanSound8K.
+Some of these are the model being wrong. Some are the taxonomy being arbitrary: is a church bell music? Is a ringtone? I fixed the mapping before training and did not move it afterwards to make the numbers better. Car horns, for the same tonal reason, go to music 11 times in 27 on FSD50K and 133 times in 429 on UrbanSound8K.
 
 ## 4. Singing is called voices
 
@@ -67,7 +67,7 @@ Eight of the forty most confident errors are one uploader's singing and rapping 
 
 ## 5. Short human noises
 
-Coughs (14 of 67), sneezes (23 of 55) and gasps (8 of 39) are called voices. They are labelled "other" because they are not speech. A cockerel (`21711`, "galo.wav") is called voices at 100 %, and on ESC-50 19 of 40 hens are. Cats are called voices 13 times in 68.
+Coughs (8 of 67), sneezes (23 of 55) and gasps (7 of 39) are called voices. They are labelled "other" because they are not speech. A cockerel (`21711`, "galo.wav") is called voices at 99.9 %, and on ESC-50 17 of 40 hens are. Cats are called voices 12 times in 68.
 
 ## 6. Weak labels I could not fix
 
@@ -78,11 +78,11 @@ FSD50K labels a clip, not a moment. A clip labelled "Dog" without "Bark" is ofte
 **UrbanSound8K is the closest thing here to a street.** Accuracy falls from 84 % to 46 %. Two things in that number:
 
 - Its clips are marked foreground or background by the annotators. Foreground: 53 % accuracy. Background: 33 %. A phone in a bedroom hears everything as background.
-- The model retreats to "other": 43 % of its answers on a set where "other" is 16 % of the clips. When it does name one of the seven it is usually right about construction (91 % precision), dog (99 %) and alarm (92 %). So on this set its named answers are fairly trustworthy and its "other" is not.
+- The model retreats to "other": 44 % of its answers on a set where "other" is 16 % of the clips. When it does name one of the seven it is usually right about construction (91 % precision), dog (99 %) and alarm (92 %). So on this set its named answers are fairly trustworthy and its "other" is not.
 
-**Calibration does not survive the move.** Expected calibration error is 3.7 % on FSD50K eval, 3.4 % on ESC-50, and 28 % on UrbanSound8K. The threshold that gives 86 % accuracy on answered clips at home gives 48 % there, and still answers 88 % of clips. The confidence number is only honest on data that resembles the training data. That is the usual finding for temperature scaling and it applies here in full.
+**Calibration does not survive the move.** Expected calibration error is 3.6 % on FSD50K eval, 3.4 % on ESC-50, and 28 % on UrbanSound8K. The threshold that gives 85 % accuracy on answered clips at home gives 48 % there, and still answers 91 % of clips. The confidence number is only honest on data that resembles the training data. That is the usual finding for temperature scaling and it applies here in full.
 
-**ESC-50 flatters the model a little.** Half of ESC-50's clips come from Freesound uploaders who also have clips in my training set (different recordings, same people, often the same microphone and room). Macro-F1 on that half is 70 %. On the half from uploaders the model has never heard it is 57 %. The second number is the fairer one. I report the whole set as the headline because the folds are the dataset's own, and say so here.
+**ESC-50 flatters the model a little.** Half of ESC-50's clips come from Freesound uploaders who also have clips in my training set (different recordings, same people, often the same microphone and room). Macro-F1 on that half is 69 %. On the half from uploaders the model has never heard it is 58 %. The second number is the fairer one. I report the whole set as the headline because the folds are the dataset's own, and say so here.
 
 ## What I would do about each
 

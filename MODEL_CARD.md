@@ -46,9 +46,9 @@ Full tables, with intervals: [eval/results/RESULTS.md](eval/results/RESULTS.md).
 
 | Test set                                          | Clips | Accuracy | Macro-F1 (95 % interval) |
 | ------------------------------------------------- | ----: | -------: | -----------------------: |
-| FSD50K eval (same kind of data, unseen uploaders) | 8,167 |   83.6 % |    62.2 % (59.6 to 64.5) |
-| ESC-50 (never seen)                               | 1,960 |   79.7 % |    62.6 % (57.9 to 67.3) |
-| UrbanSound8K (never seen, street recordings)      | 8,732 |   46.0 % |    50.2 % (46.7 to 53.7) |
+| FSD50K eval (same kind of data, unseen uploaders) | 8,167 |   83.7 % |    62.5 % (59.7 to 64.8) |
+| ESC-50 (never seen)                               | 1,960 |   80.1 % |    62.8 % (57.8 to 67.9) |
+| UrbanSound8K (never seen, street recordings)      | 8,732 |   46.0 % |    50.0 % (46.8 to 53.3) |
 
 Always answering "other" scores 65.3 % accuracy on FSD50K eval. Accuracy is a poor summary here; macro-F1 treats the categories equally.
 
@@ -56,42 +56,42 @@ Per category on FSD50K eval:
 
 |              | Clips | Precision | Recall | F1 (95 % interval) |
 | ------------ | ----: | --------: | -----: | -----------------: |
-| construction |   183 |      32 % |   22 % |    26 % (20 to 33) |
+| construction |   183 |      31 % |   21 % |    25 % (19 to 32) |
 | music        | 1,517 |      83 % |   80 % |    82 % (80 to 83) |
-| traffic      |   303 |      50 % |   60 % |    55 % (50 to 59) |
-| dog          |    56 |      66 % |   70 % |    68 % (57 to 77) |
-| voices       |   572 |      73 % |   84 % |    78 % (76 to 81) |
-| alarm        |   147 |      52 % |   52 % |    52 % (45 to 59) |
-| aircraft     |    57 |      50 % |   44 % |    47 % (34 to 58) |
-| other        | 5,332 |      90 % |   89 % |    90 % (89 to 90) |
+| traffic      |   303 |      49 % |   60 % |    54 % (49 to 58) |
+| dog          |    56 |      71 % |   70 % |    70 % (60 to 80) |
+| voices       |   572 |      75 % |   83 % |    79 % (76 to 81) |
+| alarm        |   147 |      51 % |   53 % |    52 % (45 to 59) |
+| aircraft     |    57 |      63 % |   39 % |    48 % (34 to 60) |
+| other        | 5,332 |      90 % |   90 % |    90 % (89 to 90) |
 
 A pretrained transformer 470 times the size, with a linear probe on the same training clips, scores 69.9 % macro-F1 on FSD50K eval, 78.8 % on ESC-50 and 60.5 % on UrbanSound8K. So there is headroom, most of it on data unlike the training data.
 
 ## Confidence and "not sure"
 
-The probabilities are temperature-scaled (T = 0.672) on 1,302 validation clips from uploaders with nothing in the training split. On FSD50K eval the expected calibration error is 3.7 %.
+The probabilities are temperature-scaled (T = 0.674) on 1,302 validation clips from uploaders with nothing in the training split. On FSD50K eval the expected calibration error is 3.6 %.
 
-The model answers "not sure" when its top probability is under 0.497. That threshold was the lowest that made answers right 90 % of the time on the calibration clips. It did not carry over:
+The model answers "not sure" when its top probability is under 0.475. That threshold was the lowest that made answers right 90 % of the time on the calibration clips. It did not carry over:
 
 | Test set          | Answers given | Right when it answers |
 | ----------------- | ------------: | --------------------: |
-| Calibration clips |          95 % |                  90 % |
-| FSD50K eval       |          95 % |                  86 % |
-| ESC-50            |          92 % |                  83 % |
-| UrbanSound8K      |          88 % |                  48 % |
+| Calibration clips |          96 % |                  90 % |
+| FSD50K eval       |          96 % |                  85 % |
+| ESC-50            |          94 % |                  82 % |
+| UrbanSound8K      |          91 % |                  48 % |
 
 Two things to take from that. The threshold was chosen on 1,302 clips and that is too few to pin it down: other training seeds pick 0.49 to 0.57. And calibration is a property of a model on a distribution. On UrbanSound8K the calibration error is 28 %. On a phone it is unknown.
 
 ## Robustness
 
-Simulated, on FSD50K eval. [RESULTS.md](eval/results/RESULTS.md#robustness) has 35 conditions. In short, macro-F1 from 62.2 %:
+Simulated, on FSD50K eval. [RESULTS.md](eval/results/RESULTS.md#robustness) has 35 conditions. In short, macro-F1 from 62.5 %:
 
-- **Does not care:** fixed gain (the front end divides it out), gain steps, sample rates from 16 to 48 kHz, a 100 or 200 Hz high-pass, mild clipping.
-- **Loses 1 to 5 points:** automatic gain control, a 200 Hz to 6 kHz phone band, a 300 Hz to 3.4 kHz telephone band, a 400 Hz high-pass, low-pass at 500 Hz to 2 kHz, clipping 12 dB over, pink noise at 20 dB SNR.
-- **Loses 6 to 15 points:** 8 kHz audio, clipping 20 dB over, pink noise at 10 or 5 dB SNR, low-pass at 250 or 125 Hz.
-- **Stops working:** pink noise at 0 dB SNR (38.9 %), and the through-a-wall simulations with a noise floor (49.9 % down to 23.7 %).
+- **Costs a point or less:** fixed gain (the front end divides it out), sample rates from 16 to 48 kHz, a 100 or 200 Hz high-pass, clipping 6 dB over.
+- **Loses 1 to 5 points:** automatic gain control, a gain that jumps mid-clip, a 200 Hz to 6 kHz phone band, a 300 Hz to 3.4 kHz telephone band, a 400 Hz high-pass, low-pass at 500 Hz to 2 kHz, clipping 12 dB over, pink noise at 20 dB SNR.
+- **Loses 7 to 16 points:** 8 kHz audio, clipping 20 dB over, pink noise at 10 or 5 dB SNR, low-pass at 250 or 125 Hz.
+- **Stops working:** pink noise at 0 dB SNR (38.2 %), and the through-a-wall simulations with a noise floor (49.4 % down to 23.8 %).
 
-The wall result deserves its own sentence. A low-pass filter alone costs little, because the front end normalises level and the model can still see the shape of what is left. A real wall also makes the sound quiet, so the room's own noise is no longer negligible. With a 250 Hz low-pass at 24 dB per octave and a noise floor 10 dB under the signal, recall is 0 % for construction and aircraft, 2 % for dog, 5 % for alarm, 15 % for voices, 44 % for music. The model answers "other" 85 % of the time and is still confident: it gives an answer for 96 % of clips.
+The wall result deserves its own sentence. A low-pass filter alone costs little, because the front end normalises level and the model can still see the shape of what is left. A real wall also makes the sound quiet, so the room's own noise is no longer negligible. With a 250 Hz low-pass at 24 dB per octave and a noise floor 10 dB under the signal, recall is 0 % for construction and aircraft, 2 % for dog, 5 % for alarm, 15 % for voices, 45 % for music. The model answers "other" 85 % of the time and is still confident: it gives an answer for 97 % of clips.
 
 So the confidence does not fall when the input gets worse. Under noise the model becomes confidently wrong, not unsure. Do not read a high confidence as a sign the recording was good enough.
 
@@ -112,7 +112,7 @@ Everything that matters most for the intended use.
 
 - **Real phones.** No recording in any test set here is known to have been made with a phone's microphone through a browser. The robustness tests are filters and noise applied to clean recordings. They are my guesses at what a phone does.
 - **Real rooms.** No reverberation was simulated. No recording has a wall in it.
-- **Real prevalence.** In a bedroom at night the right answer is nearly always "nothing" or "other". The false-alarm rate per hour of ordinary room sound is not measured. With traffic precision at 50 % on clean data, I expect it to be poor.
+- **Real prevalence.** In a bedroom at night the right answer is nearly always "nothing" or "other". The false-alarm rate per hour of ordinary room sound is not measured. With traffic precision at 49 % on clean data, I expect it to be poor.
 - **Mixtures.** Test clips are mostly one sound. Music and voices together, a dog over traffic: not measured.
 - **The microphone path in Safari.** The demo's microphone code is tested in Chromium and Firefox with a fake device. Playwright's WebKit has no fake microphone, so that path is untested there, and it has never been run on an iPhone.
 - **Phones' speed and memory.** Latency and memory were measured in three desktop browser engines on a fast laptop.

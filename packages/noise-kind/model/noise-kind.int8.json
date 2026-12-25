@@ -4,7 +4,7 @@
   "variant": "int8",
   "file": "noise-kind.int8.onnx",
   "bytes": 245952,
-  "sha256": "d7e94a3c62d7782f550703eaae7c3209f36c3d6b300da63cdc6032fed96cc08f",
+  "sha256": "6dc4145c4961f1593842e0723109fbebfdb1b8ecd486cb80886c3b77ce6f31a8",
   "frontend_version": 1,
   "labels": [
     "construction",
@@ -16,8 +16,8 @@
     "aircraft",
     "other"
   ],
-  "temperature": 0.672,
-  "threshold": 0.4974,
+  "temperature": 0.6739,
+  "threshold": 0.4753,
   "input": "log_mel",
   "output": "logits",
   "licence": "CC-BY-4.0",

@@ -4,19 +4,19 @@
  "variant": "int8",
  "runs": 200,
  "classify_ms": {
-  "mean": 5.915,
+  "mean": 5.585,
   "median": 6,
   "p95": 6
  },
  "features_ms": {
-  "mean": 4.395,
+  "mean": 4.15,
   "median": 4,
   "p95": 5
  },
  "model_ms": {
-  "mean": 1.5200000000000005
+  "mean": 1.4349999999999996
  },
- "load_ms": 116,
+ "load_ms": 110,
  "wasm_memory_bytes": 16777216,
  "main_thread_js_heap_bytes": null,
  "model_bytes": 245952,

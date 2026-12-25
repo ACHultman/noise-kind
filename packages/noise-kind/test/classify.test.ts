@@ -53,8 +53,11 @@ function samplesFor(id: string): Float64Array {
   );
 }
 
-// Same model file, same kernels family, different front-end implementation.
-const TOLERANCE = { fp32: 1e-4, int8: 5e-3 };
+// Same model file, different front-end implementation, and whatever CPU this runs on.
+// The 8-bit tolerance was 5e-3 until CI ran on an x86 CPU without VNNI and the answers moved
+// by far more than that: see the note on reduce_range in export/export_onnx.py. Since the fix
+// the measured difference is 1e-16 on arm64, x86 with and without VNNI, and WebAssembly.
+const TOLERANCE = { fp32: 1e-4, int8: 1e-3 };
 
 for (const variant of ['int8', 'fp32'] as const) {
   describe(`${variant} model through the TypeScript package`, () => {

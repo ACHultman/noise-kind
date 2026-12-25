@@ -12,10 +12,10 @@ All figures are percentages unless marked. "Shipped" is the 8-bit ONNX model, sc
 | --- | ---: | ---: | ---: | ---: |
 | Majority class (always "other") | 65.3 | 9.9 |  | 0 |
 | Band statistics + logistic regression | 35.2 | 24.1 | 23.1 to 25.2 | 1.5 k |
-| **noise-kind, shipped (8-bit)** | **83.6** | **62.2** | 59.6 to 64.5 | 184 k |
+| **noise-kind, shipped (8-bit)** | **83.7** | **62.5** | 59.7 to 64.8 | 184 k |
 | AST (AudioSet) + linear probe | 84.1 | 69.9 | 67.7 to 71.9 | 86.6 M |
 
-Accuracy 95 % CI for the shipped model: 82.8 to 84.4. Balanced accuracy: 62.8.
+Accuracy 95 % CI for the shipped model: 82.8 to 84.5. Balanced accuracy: 62.0.
 
 Three training seeds, float weights: macro-F1 62.8, 61.6, 62.4 (mean 62.3, range 1.3 points); accuracy 83.7, 83.1, 83.5. Seed 0 is the one shipped; that was fixed before training.
 
@@ -23,14 +23,14 @@ Three training seeds, float weights: macro-F1 62.8, 61.6, 62.4 (mean 62.3, range
 
 | Class | Clips | Precision (95 % CI) | Recall (95 % CI) | F1 (95 % CI) |
 | --- | ---: | ---: | ---: | ---: |
-| construction | 183 | 31.5 (23.8 to 39.8) | 22.4 (16.3 to 28.8) | 26.2 (19.9 to 32.9) |
-| music | 1517 | 83.3 (81.3 to 85.2) | 80.3 (78.0 to 82.4) | 81.7 (80.0 to 83.2) |
-| traffic | 303 | 50.3 (44.8 to 55.2) | 60.4 (55.0 to 65.9) | 54.9 (49.9 to 59.0) |
-| dog | 56 | 66.1 (53.8 to 77.8) | 69.6 (57.1 to 80.7) | 67.8 (57.1 to 77.2) |
-| voices | 572 | 73.2 (69.8 to 76.5) | 84.4 (81.6 to 87.6) | 78.4 (76.0 to 80.8) |
-| alarm | 147 | 52.0 (43.7 to 60.6) | 52.4 (44.0 to 60.7) | 52.2 (45.1 to 59.1) |
-| aircraft | 57 | 50.0 (35.9 to 64.0) | 43.9 (30.8 to 57.1) | 46.7 (33.6 to 57.7) |
-| other | 5332 | 90.0 (89.1 to 90.8) | 89.3 (88.4 to 90.2) | 89.6 (89.0 to 90.3) |
+| construction | 183 | 31.5 (23.7 to 40.1) | 21.3 (15.3 to 27.5) | 25.4 (18.9 to 32.2) |
+| music | 1517 | 82.8 (80.8 to 84.7) | 80.3 (78.1 to 82.3) | 81.5 (79.8 to 83.0) |
+| traffic | 303 | 48.9 (43.5 to 53.3) | 60.4 (54.8 to 66.2) | 54.1 (49.0 to 58.3) |
+| dog | 56 | 70.9 (58.7 to 82.6) | 69.6 (57.1 to 80.7) | 70.3 (60.1 to 79.6) |
+| voices | 572 | 75.0 (71.6 to 78.2) | 83.2 (80.2 to 86.2) | 78.9 (76.3 to 81.3) |
+| alarm | 147 | 51.3 (42.6 to 59.5) | 53.1 (44.6 to 61.5) | 52.2 (44.9 to 59.0) |
+| aircraft | 57 | 62.9 (46.3 to 78.1) | 38.6 (25.0 to 52.5) | 47.8 (34.0 to 60.0) |
+| other | 5332 | 89.9 (89.0 to 90.6) | 89.7 (88.8 to 90.5) | 89.8 (89.1 to 90.4) |
 
 ### Confusion matrix, shipped model
 
@@ -38,14 +38,14 @@ Rows are the true class, columns the answer.
 
 |  | construction | music | traffic | dog | voices | alarm | aircraft | other |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| construction | 41 | 6 | 9 | 2 | 1 | 1 | 0 | 123 |
-| music | 10 | 1218 | 12 | 2 | 61 | 27 | 0 | 187 |
-| traffic | 6 | 23 | 183 | 0 | 2 | 2 | 3 | 84 |
-| dog | 0 | 1 | 0 | 39 | 2 | 0 | 0 | 14 |
-| voices | 2 | 9 | 1 | 2 | 483 | 2 | 0 | 73 |
-| alarm | 0 | 35 | 0 | 1 | 2 | 77 | 0 | 32 |
-| aircraft | 0 | 1 | 12 | 0 | 1 | 0 | 25 | 18 |
-| other | 71 | 170 | 147 | 13 | 108 | 39 | 22 | 4762 |
+| construction | 39 | 6 | 9 | 2 | 1 | 1 | 0 | 125 |
+| music | 8 | 1218 | 13 | 2 | 61 | 31 | 0 | 184 |
+| traffic | 6 | 21 | 183 | 0 | 2 | 3 | 1 | 87 |
+| dog | 0 | 1 | 0 | 39 | 1 | 0 | 0 | 15 |
+| voices | 2 | 9 | 1 | 1 | 476 | 2 | 0 | 81 |
+| alarm | 0 | 38 | 0 | 1 | 1 | 78 | 0 | 29 |
+| aircraft | 0 | 1 | 14 | 0 | 1 | 0 | 22 | 19 |
+| other | 69 | 177 | 154 | 10 | 92 | 37 | 12 | 4781 |
 
 ## ESC-50 (never seen; nothing fitted on it)
 
@@ -55,20 +55,20 @@ Mean over the dataset's 5 official folds, with a 95 % Student-t interval across 
 | --- | ---: | ---: |
 | Majority class | 77.6 (77.6 to 77.6) | 12.5 (12.5 to 12.5) |
 | Band statistics + logistic regression | 28.8 (27.1 to 30.5) | 24.4 (21.1 to 27.7) |
-| **noise-kind, shipped (8-bit)** | 79.7 (78.4 to 81.0) | 62.6 (57.9 to 67.3) |
+| **noise-kind, shipped (8-bit)** | 80.1 (78.6 to 81.5) | 62.8 (57.8 to 67.9) |
 | AST (AudioSet) + linear probe | 87.0 (83.5 to 90.5) | 78.8 (72.7 to 85.0) |
 
 | Class | Clips | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: |
-| construction | 80 | 67.1 (40.8 to 93.5) | 33.8 (15.9 to 51.6) | 43.8 (26.5 to 61.0) |
-| traffic | 80 | 27.8 (23.5 to 32.0) | 58.8 (42.7 to 74.8) | 37.6 (30.7 to 44.6) |
-| dog | 40 | 69.2 (58.4 to 80.1) | 85.0 (72.0 to 98.0) | 75.7 (68.1 to 83.3) |
-| voices | 80 | 53.1 (40.9 to 65.4) | 87.5 (73.0 to 100.0) | 66.0 (52.9 to 79.1) |
-| alarm | 80 | 92.8 (79.1 to 100.0) | 66.2 (45.3 to 87.2) | 76.7 (59.8 to 93.6) |
-| aircraft | 80 | 71.4 (58.9 to 84.0) | 37.5 (19.3 to 55.7) | 48.6 (30.4 to 66.8) |
-| other | 1520 | 94.3 (93.5 to 95.0) | 85.7 (83.9 to 87.4) | 89.8 (88.8 to 90.7) |
+| construction | 80 | 65.9 (37.8 to 94.0) | 32.5 (17.6 to 47.4) | 42.4 (27.3 to 57.6) |
+| traffic | 80 | 26.2 (20.4 to 32.0) | 57.5 (39.0 to 76.0) | 35.9 (27.1 to 44.8) |
+| dog | 40 | 72.0 (59.0 to 85.1) | 85.0 (72.0 to 98.0) | 77.4 (68.2 to 86.7) |
+| voices | 80 | 59.2 (45.9 to 72.4) | 87.5 (74.1 to 100.0) | 70.3 (58.1 to 82.5) |
+| alarm | 80 | 94.1 (83.7 to 100.0) | 67.5 (46.7 to 88.3) | 78.1 (61.6 to 94.5) |
+| aircraft | 80 | 84.6 (69.3 to 99.9) | 32.5 (15.7 to 49.3) | 45.7 (27.7 to 63.7) |
+| other | 1520 | 94.0 (93.4 to 94.6) | 86.4 (84.6 to 88.1) | 90.0 (89.1 to 90.9) |
 
-With the shipped threshold: answers 92.3 % of clips, right 82.9 % of the time when it answers.
+With the shipped threshold: answers 94.2 % of clips, right 82.3 % of the time when it answers.
 
 ## UrbanSound8K (never seen; nothing fitted on it)
 
@@ -78,20 +78,20 @@ Mean over the dataset's 10 official folds, with a 95 % Student-t interval across
 | --- | ---: | ---: |
 | Majority class | 15.8 (14.9 to 16.7) | 3.9 (3.7 to 4.1) |
 | Band statistics + logistic regression | 22.2 (19.5 to 24.8) | 23.4 (20.8 to 26.0) |
-| **noise-kind, shipped (8-bit)** | 46.0 (43.0 to 49.0) | 50.2 (46.7 to 53.7) |
+| **noise-kind, shipped (8-bit)** | 46.0 (43.1 to 48.9) | 50.0 (46.8 to 53.3) |
 | AST (AudioSet) + linear probe | 57.8 (54.6 to 61.0) | 60.5 (57.9 to 63.1) |
 
 | Class | Clips | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: |
-| construction | 2000 | 91.2 (86.1 to 96.3) | 25.6 (17.6 to 33.5) | 39.0 (29.4 to 48.5) |
-| music | 1000 | 60.6 (51.7 to 69.6) | 44.0 (39.4 to 48.6) | 50.4 (45.2 to 55.6) |
-| traffic | 1429 | 42.7 (36.5 to 49.0) | 51.7 (43.9 to 59.5) | 46.3 (40.3 to 52.4) |
-| dog | 1000 | 99.0 (97.6 to 100.0) | 55.1 (48.6 to 61.6) | 70.4 (65.0 to 75.8) |
-| voices | 1000 | 58.2 (50.1 to 66.3) | 39.2 (32.1 to 46.3) | 46.4 (39.3 to 53.5) |
-| alarm | 929 | 92.3 (87.1 to 97.4) | 51.0 (34.2 to 67.9) | 63.1 (47.6 to 78.7) |
-| other | 1374 | 24.3 (21.3 to 27.3) | 66.2 (57.1 to 75.4) | 35.5 (31.1 to 39.9) |
+| construction | 2000 | 91.4 (86.0 to 96.9) | 26.3 (18.4 to 34.2) | 39.9 (30.4 to 49.3) |
+| music | 1000 | 61.3 (53.1 to 69.5) | 46.9 (41.5 to 52.3) | 52.6 (47.1 to 58.0) |
+| traffic | 1429 | 42.9 (36.1 to 49.6) | 52.9 (44.4 to 61.4) | 46.9 (40.5 to 53.2) |
+| dog | 1000 | 99.3 (98.3 to 100.0) | 54.2 (48.0 to 60.4) | 69.7 (64.6 to 74.9) |
+| voices | 1000 | 59.5 (50.9 to 68.0) | 35.1 (28.0 to 42.2) | 43.7 (36.2 to 51.2) |
+| alarm | 929 | 92.2 (87.3 to 97.2) | 50.6 (34.3 to 66.8) | 62.8 (47.8 to 77.9) |
+| other | 1374 | 23.5 (20.6 to 26.4) | 65.5 (55.7 to 75.4) | 34.6 (30.2 to 39.0) |
 
-With the shipped threshold: answers 87.6 % of clips, right 48.2 % of the time when it answers.
+With the shipped threshold: answers 91.1 % of clips, right 47.6 % of the time when it answers.
 
 ## Calibration and "not sure"
 
@@ -99,49 +99,49 @@ Temperature and threshold are fitted on 1302 FSD50K validation clips from upload
 
 |  | Before | After temperature scaling |
 | --- | ---: | ---: |
-| Temperature | 1 | 0.672 |
-| ECE, calibration clips | 11.0 | 4.9 |
-| NLL, calibration clips (nats) | 0.440 | 0.398 |
-| ECE, FSD50K eval | 7.4 | 3.7 |
-| NLL, FSD50K eval (nats) | 0.551 | 0.552 |
+| Temperature | 1 | 0.674 |
+| ECE, calibration clips | 10.6 | 5.6 |
+| NLL, calibration clips (nats) | 0.433 | 0.392 |
+| ECE, FSD50K eval | 7.0 | 3.6 |
+| NLL, FSD50K eval (nats) | 0.546 | 0.549 |
 | ECE, ESC-50 |  | 3.4 |
-| ECE, UrbanSound8K |  | 28.1 |
+| ECE, UrbanSound8K |  | 28.5 |
 
-Threshold rule, fixed in advance: the lowest confidence at which answers on the calibration clips are right at least 90.0 % of the time. That gave **0.497**, answering 95.2 % of calibration clips.
+Threshold rule, fixed in advance: the lowest confidence at which answers on the calibration clips are right at least 90.0 % of the time. That gave **0.475**, answering 96.5 % of calibration clips.
 
 | Test set | Answers given | Right when it answers | Best guess right when "not sure" | Confident errors (clips) |
 | --- | ---: | ---: | ---: | ---: |
-| FSD50K eval | 95.1 | 85.5 | 46.7 | 1124 |
-| ESC-50 | 92.3 | 82.9 | 42.0 | 310 |
-| UrbanSound8K | 87.6 | 48.2 | 30.9 | 3963 |
+| FSD50K eval | 96.2 | 85.1 | 48.1 | 1171 |
+| ESC-50 | 94.2 | 82.3 | 43.0 | 326 |
+| UrbanSound8K | 91.1 | 47.6 | 29.9 | 4168 |
 
 Share of each class that gets an answer on FSD50K eval, and precision among the answers:
 
 | Class | Answered | Precision when answering | Recall among answered |
 | --- | ---: | ---: | ---: |
-| construction | 92.3 | 34.3 | 21.9 |
-| music | 96.6 | 85.1 | 81.2 |
-| traffic | 81.2 | 53.2 | 61.4 |
-| dog | 92.9 | 74.5 | 73.1 |
-| voices | 95.5 | 74.9 | 86.8 |
-| alarm | 87.1 | 54.6 | 55.5 |
-| aircraft | 78.9 | 61.8 | 46.7 |
-| other | 95.9 | 90.9 | 91.1 |
+| construction | 92.9 | 31.8 | 20.6 |
+| music | 97.8 | 84.6 | 81.0 |
+| traffic | 84.8 | 51.1 | 61.1 |
+| dog | 94.6 | 76.0 | 71.7 |
+| voices | 96.2 | 76.1 | 84.4 |
+| alarm | 89.1 | 51.8 | 55.0 |
+| aircraft | 73.7 | 73.9 | 40.5 |
+| other | 97.0 | 90.5 | 90.9 |
 
 ## Quantisation
 
 |  | Float32 | 8-bit (shipped) |
 | --- | ---: | ---: |
 | Size (bytes) | 736021 | 245952 |
-| FSD50K eval accuracy | 83.7 | 83.6 |
-| FSD50K eval macro-F1 | 62.8 | 62.2 |
-| ESC-50 macro-F1 | 62.5 | 62.6 |
-| UrbanSound8K macro-F1 | 49.5 | 50.2 |
-| ECE, FSD50K eval | 3.8 | 3.7 |
-| Temperature | 0.672 | 0.672 |
-| Threshold | 0.493 | 0.497 |
+| FSD50K eval accuracy | 83.7 | 83.7 |
+| FSD50K eval macro-F1 | 62.8 | 62.5 |
+| ESC-50 macro-F1 | 62.5 | 62.8 |
+| UrbanSound8K macro-F1 | 49.5 | 50.0 |
+| ECE, FSD50K eval | 3.8 | 3.6 |
+| Temperature | 0.672 | 0.674 |
+| Threshold | 0.493 | 0.475 |
 
-Static quantisation, QDQ format, per-channel weights, calibrated on 2000 training windows. Calibration method chosen on validation macro-F1: minmax 56.4 (agrees with float on 98.3 % of windows); percentile 56.1 (agrees with float on 98.5 % of windows); entropy 56.4 (agrees with float on 98.3 % of windows). Float on the same clips: 55.9. Chosen: minmax. PyTorch against ONNX float, largest logit difference: 4.1e-06.
+Static quantisation, QDQ format, per-channel weights, calibrated on 2000 training windows. Calibration method chosen on validation macro-F1: minmax 57.5 (agrees with float on 97.7 % of windows); percentile 56.7 (agrees with float on 98.0 % of windows); entropy 57.5 (agrees with float on 97.7 % of windows). Float on the same clips: 55.9. Chosen: minmax. PyTorch against ONNX float, largest logit difference: 4.1e-06.
 
 ## Robustness
 
@@ -149,75 +149,75 @@ Shipped model on the 8167 FSD50K eval clips, each waveform perturbed before the 
 
 | Condition | Accuracy | Macro-F1 (95 % CI) | Change | Answers given | Right when it answers | ECE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unmodified | 83.6 | 62.2 (59.6 to 64.4) | +0.0 | 95.1 | 85.5 | 3.7 |
-| Gain -30 dB | 83.4 | 61.9 (59.4 to 64.1) | -0.3 | 95.2 | 85.2 | 3.6 |
-| Gain +20 dB (no clipping) | 83.6 | 62.1 (59.5 to 64.2) | -0.1 | 95.1 | 85.5 | 3.7 |
-| Gain jumps +12 dB halfway | 83.3 | 61.4 (58.7 to 63.7) | -0.8 | 94.9 | 85.2 | 3.4 |
-| Gain jumps -12 dB halfway | 83.7 | 62.4 (59.8 to 64.7) | +0.2 | 95.0 | 85.7 | 3.9 |
-| AGC, 100 ms time constant | 82.0 | 58.8 (56.2 to 61.0) | -3.4 | 94.7 | 83.9 | 3.7 |
-| AGC, 1 s time constant | 82.6 | 61.1 (58.4 to 63.3) | -1.1 | 94.6 | 84.5 | 3.8 |
-| High-pass 100 Hz, 12 dB/oct | 83.5 | 62.8 (60.4 to 64.7) | +0.5 | 95.0 | 85.4 | 4.0 |
-| High-pass 200 Hz, 12 dB/oct | 83.4 | 62.3 (59.8 to 64.3) | +0.1 | 95.0 | 85.3 | 3.6 |
-| High-pass 400 Hz, 12 dB/oct | 82.8 | 60.1 (57.5 to 62.2) | -2.1 | 94.5 | 85.1 | 3.6 |
-| Band-limited 200 Hz to 6 kHz | 82.3 | 61.0 (58.7 to 63.0) | -1.2 | 93.9 | 84.7 | 3.9 |
-| Band-limited 300 Hz to 3.4 kHz | 79.8 | 58.0 (55.8 to 59.9) | -4.2 | 92.8 | 82.5 | 3.8 |
-| Pink noise, 20 dB SNR | 82.0 | 58.8 (56.0 to 61.2) | -3.4 | 95.2 | 84.0 | 3.5 |
-| Pink noise, 10 dB SNR | 79.8 | 52.9 (50.2 to 55.5) | -9.3 | 95.4 | 81.6 | 5.0 |
-| Pink noise, 5 dB SNR | 77.4 | 47.6 (44.9 to 50.0) | -14.6 | 95.1 | 79.2 | 7.6 |
-| Pink noise, 0 dB SNR | 73.9 | 38.9 (36.8 to 41.4) | -23.3 | 95.5 | 75.5 | 12.1 |
-| Peak 6 dB over full scale, hard-clipped | 83.5 | 62.1 (59.5 to 64.1) | -0.1 | 94.9 | 85.4 | 3.5 |
-| Peak 12 dB over full scale, hard-clipped | 82.6 | 59.8 (57.2 to 62.2) | -2.4 | 94.4 | 84.8 | 3.0 |
-| Peak 20 dB over full scale, hard-clipped | 80.4 | 53.1 (50.3 to 55.4) | -9.1 | 93.5 | 82.9 | 2.8 |
-| Resampled to 48 kHz first | 83.6 | 62.4 (59.8 to 64.4) | +0.2 | 95.1 | 85.4 | 3.9 |
-| Resampled to 32 kHz first | 83.7 | 62.5 (59.9 to 64.6) | +0.3 | 95.0 | 85.5 | 3.9 |
-| Resampled to 22.05 kHz first | 83.7 | 62.5 (60.0 to 64.7) | +0.3 | 95.0 | 85.5 | 3.9 |
-| Resampled to 16 kHz first | 83.7 | 62.4 (59.7 to 64.5) | +0.2 | 95.0 | 85.5 | 3.9 |
-| Resampled to 8 kHz first | 77.2 | 55.8 (53.3 to 57.9) | -6.4 | 89.6 | 80.7 | 6.1 |
-| Low-pass 2 kHz, 12 dB/oct | 81.6 | 60.3 (57.9 to 62.3) | -1.9 | 93.9 | 83.9 | 4.0 |
-| Low-pass 1 kHz, 12 dB/oct | 81.3 | 59.4 (57.0 to 61.5) | -2.8 | 93.3 | 83.8 | 4.6 |
-| Low-pass 500 Hz, 12 dB/oct | 81.0 | 57.6 (55.3 to 59.8) | -4.6 | 93.1 | 83.6 | 4.1 |
-| Low-pass 250 Hz, 12 dB/oct | 79.8 | 54.2 (51.6 to 56.4) | -8.0 | 93.4 | 82.3 | 3.5 |
-| Low-pass 125 Hz, 12 dB/oct | 78.1 | 49.3 (46.8 to 51.5) | -12.9 | 93.7 | 80.5 | 3.8 |
-| Low-pass 1 kHz, noise floor 20 dB under | 79.3 | 49.9 (47.7 to 51.9) | -12.3 | 93.3 | 81.6 | 3.5 |
-| Low-pass 500 Hz, noise floor 20 dB under | 78.4 | 44.1 (42.2 to 46.1) | -18.1 | 93.3 | 80.7 | 4.6 |
-| Low-pass 250 Hz, noise floor 20 dB under | 77.0 | 41.4 (39.5 to 43.2) | -20.8 | 93.7 | 79.3 | 6.2 |
-| Low-pass 500 Hz, noise floor 10 dB under | 76.0 | 38.7 (36.9 to 40.5) | -23.5 | 94.3 | 78.1 | 7.8 |
-| Low-pass 250 Hz, noise floor 10 dB under | 74.7 | 35.9 (34.1 to 37.6) | -26.3 | 94.5 | 76.8 | 9.8 |
-| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 72.0 | 23.7 (22.3 to 25.0) | -38.5 | 95.8 | 73.6 | 14.1 |
+| Unmodified | 83.7 | 62.5 (59.6 to 64.7) | +0.0 | 96.2 | 85.1 | 3.6 |
+| Gain -30 dB | 83.4 | 61.8 (59.0 to 64.0) | -0.7 | 96.3 | 84.8 | 3.5 |
+| Gain +20 dB (no clipping) | 83.7 | 62.4 (59.5 to 64.6) | -0.1 | 96.2 | 85.1 | 3.6 |
+| Gain jumps +12 dB halfway | 83.2 | 60.7 (57.8 to 62.9) | -1.8 | 96.2 | 84.7 | 3.3 |
+| Gain jumps -12 dB halfway | 83.7 | 62.1 (59.3 to 64.2) | -0.4 | 96.3 | 85.1 | 3.7 |
+| AGC, 100 ms time constant | 82.2 | 59.3 (56.6 to 61.4) | -3.2 | 96.2 | 83.6 | 3.6 |
+| AGC, 1 s time constant | 82.5 | 59.6 (57.0 to 61.8) | -2.9 | 96.3 | 84.0 | 3.7 |
+| High-pass 100 Hz, 12 dB/oct | 83.6 | 62.8 (60.4 to 65.1) | +0.4 | 96.3 | 84.9 | 3.7 |
+| High-pass 200 Hz, 12 dB/oct | 83.5 | 62.1 (59.5 to 64.4) | -0.4 | 96.2 | 85.1 | 3.7 |
+| High-pass 400 Hz, 12 dB/oct | 82.8 | 59.2 (56.5 to 61.3) | -3.3 | 96.2 | 84.3 | 3.6 |
+| Band-limited 200 Hz to 6 kHz | 82.7 | 61.3 (59.0 to 63.3) | -1.2 | 95.7 | 84.4 | 3.9 |
+| Band-limited 300 Hz to 3.4 kHz | 80.3 | 58.3 (55.8 to 60.3) | -4.2 | 94.5 | 82.3 | 4.0 |
+| Pink noise, 20 dB SNR | 82.1 | 58.3 (55.4 to 60.6) | -4.2 | 96.7 | 83.5 | 3.8 |
+| Pink noise, 10 dB SNR | 80.0 | 52.3 (49.5 to 54.8) | -10.2 | 96.9 | 81.1 | 5.3 |
+| Pink noise, 5 dB SNR | 77.2 | 46.5 (44.0 to 48.9) | -16.0 | 97.0 | 78.4 | 8.1 |
+| Pink noise, 0 dB SNR | 73.7 | 38.2 (35.9 to 40.8) | -24.3 | 97.1 | 74.6 | 12.6 |
+| Peak 6 dB over full scale, hard-clipped | 83.6 | 61.5 (58.7 to 63.9) | -1.0 | 96.1 | 85.2 | 3.2 |
+| Peak 12 dB over full scale, hard-clipped | 82.8 | 59.8 (57.0 to 62.1) | -2.6 | 95.9 | 84.3 | 3.1 |
+| Peak 20 dB over full scale, hard-clipped | 80.5 | 52.8 (49.9 to 55.2) | -9.7 | 94.9 | 82.6 | 2.7 |
+| Resampled to 48 kHz first | 83.7 | 62.5 (59.7 to 64.8) | +0.0 | 96.3 | 85.1 | 3.7 |
+| Resampled to 32 kHz first | 83.7 | 62.6 (59.8 to 64.7) | +0.1 | 96.3 | 85.2 | 3.7 |
+| Resampled to 22.05 kHz first | 83.7 | 62.2 (59.5 to 64.3) | -0.3 | 96.3 | 85.1 | 3.5 |
+| Resampled to 16 kHz first | 83.7 | 62.3 (59.5 to 64.5) | -0.2 | 96.2 | 85.1 | 3.7 |
+| Resampled to 8 kHz first | 77.5 | 55.4 (52.7 to 57.5) | -7.1 | 92.0 | 80.3 | 5.7 |
+| Low-pass 2 kHz, 12 dB/oct | 82.0 | 61.4 (58.9 to 63.3) | -1.1 | 95.5 | 83.7 | 3.8 |
+| Low-pass 1 kHz, 12 dB/oct | 81.3 | 59.8 (57.2 to 61.9) | -2.7 | 95.1 | 83.4 | 4.2 |
+| Low-pass 500 Hz, 12 dB/oct | 81.0 | 57.4 (54.8 to 59.6) | -5.1 | 95.1 | 82.9 | 4.1 |
+| Low-pass 250 Hz, 12 dB/oct | 79.7 | 54.0 (51.5 to 56.4) | -8.5 | 95.1 | 81.5 | 3.4 |
+| Low-pass 125 Hz, 12 dB/oct | 77.9 | 49.1 (46.5 to 51.4) | -13.4 | 95.2 | 79.7 | 4.1 |
+| Low-pass 1 kHz, noise floor 20 dB under | 79.5 | 49.4 (47.2 to 51.5) | -13.1 | 95.1 | 81.2 | 3.6 |
+| Low-pass 500 Hz, noise floor 20 dB under | 78.5 | 44.2 (42.1 to 45.9) | -18.3 | 94.9 | 80.1 | 4.7 |
+| Low-pass 250 Hz, noise floor 20 dB under | 77.1 | 41.8 (39.8 to 43.7) | -20.7 | 95.1 | 78.8 | 6.1 |
+| Low-pass 500 Hz, noise floor 10 dB under | 76.0 | 38.9 (37.0 to 40.9) | -23.6 | 95.7 | 77.6 | 7.8 |
+| Low-pass 250 Hz, noise floor 10 dB under | 74.8 | 36.1 (34.2 to 38.0) | -26.4 | 96.0 | 76.2 | 9.8 |
+| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 72.2 | 23.8 (22.5 to 25.1) | -38.7 | 96.8 | 73.3 | 13.8 |
 
 ### Through a wall: recall per class
 
 | Condition | construction | music | traffic | dog | voices | alarm | aircraft | other |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unmodified | 22.4 | 80.3 | 60.4 | 69.6 | 84.4 | 52.4 | 43.9 | 89.3 |
-| Low-pass 2 kHz, 12 dB/oct | 21.9 | 78.8 | 66.7 | 71.4 | 85.3 | 52.4 | 52.6 | 86.1 |
-| Low-pass 1 kHz, 12 dB/oct | 20.2 | 78.2 | 63.4 | 73.2 | 85.5 | 53.1 | 52.6 | 85.9 |
-| Low-pass 500 Hz, 12 dB/oct | 15.8 | 78.6 | 56.4 | 73.2 | 83.2 | 50.3 | 43.9 | 86.4 |
-| Low-pass 250 Hz, 12 dB/oct | 11.5 | 77.6 | 54.5 | 62.5 | 75.9 | 47.6 | 29.8 | 86.3 |
-| Low-pass 125 Hz, 12 dB/oct | 6.6 | 75.0 | 56.4 | 55.4 | 63.3 | 47.6 | 14.0 | 86.0 |
-| Low-pass 1 kHz, noise floor 20 dB under | 10.9 | 69.3 | 42.9 | 78.6 | 73.6 | 39.5 | 17.5 | 88.9 |
-| Low-pass 500 Hz, noise floor 20 dB under | 5.5 | 68.7 | 29.0 | 66.1 | 67.5 | 34.0 | 3.5 | 89.8 |
-| Low-pass 250 Hz, noise floor 20 dB under | 1.1 | 66.8 | 27.4 | 60.7 | 50.3 | 31.3 | 3.5 | 90.4 |
-| Low-pass 500 Hz, noise floor 10 dB under | 1.6 | 56.1 | 17.5 | 55.4 | 53.0 | 27.9 | 1.8 | 92.3 |
-| Low-pass 250 Hz, noise floor 10 dB under | 0.5 | 52.0 | 13.5 | 42.9 | 40.9 | 25.2 | 0.0 | 93.3 |
-| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 0.0 | 43.9 | 11.9 | 1.8 | 15.0 | 4.8 | 0.0 | 95.3 |
+| Unmodified | 21.3 | 80.3 | 60.4 | 69.6 | 83.2 | 53.1 | 38.6 | 89.7 |
+| Low-pass 2 kHz, 12 dB/oct | 20.2 | 79.2 | 67.3 | 71.4 | 84.3 | 52.4 | 52.6 | 86.7 |
+| Low-pass 1 kHz, 12 dB/oct | 19.7 | 78.5 | 64.7 | 73.2 | 84.3 | 51.7 | 49.1 | 86.1 |
+| Low-pass 500 Hz, 12 dB/oct | 14.8 | 78.6 | 57.4 | 71.4 | 81.1 | 51.7 | 36.8 | 86.7 |
+| Low-pass 250 Hz, 12 dB/oct | 10.9 | 78.0 | 56.4 | 62.5 | 73.6 | 49.7 | 24.6 | 86.2 |
+| Low-pass 125 Hz, 12 dB/oct | 6.0 | 75.3 | 57.1 | 53.6 | 61.9 | 48.3 | 12.3 | 85.8 |
+| Low-pass 1 kHz, noise floor 20 dB under | 9.8 | 69.6 | 46.5 | 73.2 | 71.5 | 39.5 | 12.3 | 89.3 |
+| Low-pass 500 Hz, noise floor 20 dB under | 5.5 | 69.5 | 30.4 | 62.5 | 65.6 | 33.3 | 3.5 | 89.9 |
+| Low-pass 250 Hz, noise floor 20 dB under | 0.5 | 67.4 | 29.7 | 60.7 | 48.3 | 34.0 | 3.5 | 90.3 |
+| Low-pass 500 Hz, noise floor 10 dB under | 1.1 | 55.6 | 19.5 | 53.6 | 49.5 | 28.6 | 1.8 | 92.7 |
+| Low-pass 250 Hz, noise floor 10 dB under | 0.5 | 52.6 | 16.2 | 41.1 | 37.8 | 25.2 | 0.0 | 93.5 |
+| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 0.0 | 45.1 | 12.5 | 1.8 | 14.7 | 4.8 | 0.0 | 95.3 |
 
 Share of all answers that are each class (what the model drifts towards):
 
 | Condition | construction | music | traffic | dog | voices | alarm | aircraft | other |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unmodified | 1.6 | 17.9 | 4.5 | 0.7 | 8.1 | 1.8 | 0.6 | 64.8 |
-| Low-pass 2 kHz, 12 dB/oct | 1.6 | 18.0 | 5.9 | 0.8 | 8.5 | 1.8 | 1.1 | 62.3 |
-| Low-pass 1 kHz, 12 dB/oct | 1.4 | 17.9 | 5.8 | 0.9 | 8.6 | 1.9 | 1.1 | 62.4 |
-| Low-pass 500 Hz, 12 dB/oct | 1.2 | 18.2 | 5.3 | 0.9 | 8.4 | 1.9 | 1.0 | 63.2 |
-| Low-pass 250 Hz, 12 dB/oct | 0.9 | 18.1 | 5.9 | 0.7 | 7.8 | 1.8 | 0.7 | 64.0 |
-| Low-pass 125 Hz, 12 dB/oct | 0.6 | 17.5 | 7.3 | 0.8 | 6.3 | 1.8 | 0.5 | 65.3 |
-| Low-pass 1 kHz, noise floor 20 dB under | 0.8 | 16.0 | 4.2 | 1.8 | 7.2 | 1.4 | 0.4 | 68.2 |
-| Low-pass 500 Hz, noise floor 20 dB under | 0.5 | 16.4 | 3.2 | 1.7 | 6.7 | 1.2 | 0.2 | 70.1 |
-| Low-pass 250 Hz, noise floor 20 dB under | 0.2 | 16.5 | 3.3 | 1.4 | 5.0 | 1.0 | 0.2 | 72.3 |
-| Low-pass 500 Hz, noise floor 10 dB under | 0.2 | 13.4 | 2.4 | 1.4 | 5.4 | 1.1 | 0.0 | 76.1 |
-| Low-pass 250 Hz, noise floor 10 dB under | 0.2 | 12.8 | 2.4 | 0.9 | 4.1 | 0.9 | 0.0 | 78.8 |
-| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 0.0 | 11.0 | 1.9 | 0.2 | 1.5 | 0.3 | 0.1 | 85.0 |
+| Unmodified | 1.5 | 18.0 | 4.6 | 0.7 | 7.8 | 1.9 | 0.4 | 65.2 |
+| Low-pass 2 kHz, 12 dB/oct | 1.6 | 18.2 | 6.0 | 0.7 | 8.2 | 1.8 | 0.9 | 62.7 |
+| Low-pass 1 kHz, 12 dB/oct | 1.3 | 18.0 | 6.1 | 0.9 | 8.3 | 1.9 | 0.8 | 62.6 |
+| Low-pass 500 Hz, 12 dB/oct | 1.0 | 18.3 | 5.6 | 0.8 | 8.1 | 1.9 | 0.7 | 63.5 |
+| Low-pass 250 Hz, 12 dB/oct | 0.8 | 18.2 | 6.3 | 0.7 | 7.5 | 1.9 | 0.5 | 64.0 |
+| Low-pass 125 Hz, 12 dB/oct | 0.5 | 17.6 | 7.7 | 0.7 | 6.1 | 1.9 | 0.4 | 65.1 |
+| Low-pass 1 kHz, noise floor 20 dB under | 0.7 | 16.1 | 4.4 | 1.7 | 6.9 | 1.5 | 0.3 | 68.5 |
+| Low-pass 500 Hz, noise floor 20 dB under | 0.5 | 16.6 | 3.4 | 1.5 | 6.4 | 1.2 | 0.2 | 70.2 |
+| Low-pass 250 Hz, noise floor 20 dB under | 0.2 | 16.7 | 3.8 | 1.3 | 4.7 | 1.1 | 0.2 | 72.0 |
+| Low-pass 500 Hz, noise floor 10 dB under | 0.1 | 13.3 | 2.7 | 1.1 | 4.9 | 1.2 | 0.0 | 76.7 |
+| Low-pass 250 Hz, noise floor 10 dB under | 0.1 | 12.9 | 2.7 | 0.8 | 3.7 | 0.8 | 0.0 | 79.0 |
+| Low-pass 250 Hz at 24 dB/oct, noise floor 10 dB under | 0.0 | 11.2 | 2.1 | 0.2 | 1.5 | 0.4 | 0.1 | 84.6 |
 
 ## What each choice bought
 
@@ -236,12 +236,12 @@ One classification of 1.96 s of 48 kHz audio in a Web Worker: resample, features
 
 | Engine | Model | Whole classification, mean ms | p95 ms | Front end, mean ms | Model, mean ms | Load ms | WebAssembly memory MiB | Page JS heap MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| chromium 161.0.8219.4 | fp32 | 5.34 | 5.5 | 4.27 | 1.06 | 127 | 16.0 | 3.8 |
-| chromium 161.0.8219.4 | int8 | 5.76 | 5.9 | 4.32 | 1.44 | 140 | 16.0 | 3.4 |
-| firefox 162.0.1 | fp32 | 8.62 | 10.0 | 7.96 | 0.66 | 207 | 16.0 | n/a |
-| firefox 162.0.1 | int8 | 9.11 | 10.0 | 7.54 | 1.56 | 225 | 16.0 | n/a |
-| webkit 27.2 | fp32 | 5.33 | 6.0 | 4.39 | 0.94 | 120 | 16.0 | n/a |
-| webkit 27.2 | int8 | 5.92 | 6.0 | 4.39 | 1.52 | 116 | 16.0 | n/a |
+| chromium 161.0.8219.4 | fp32 | 5.40 | 5.5 | 4.42 | 0.98 | 137 | 16.0 | 3.9 |
+| chromium 161.0.8219.4 | int8 | 5.84 | 6.0 | 4.42 | 1.42 | 150 | 16.0 | 3.6 |
+| firefox 162.0.1 | fp32 | 8.75 | 10.0 | 7.69 | 1.06 | 211 | 16.0 | n/a |
+| firefox 162.0.1 | int8 | 9.29 | 10.0 | 7.66 | 1.63 | 234 | 16.0 | n/a |
+| webkit 27.2 | fp32 | 5.12 | 6.0 | 4.13 | 0.99 | 95 | 16.0 | n/a |
+| webkit 27.2 | int8 | 5.58 | 6.0 | 4.15 | 1.43 | 110 | 16.0 | n/a |
 
 Means are a whole loop timed on one pair of clock readings and divided by 200, so they do not depend on clock resolution. Firefox and WebKit round `performance.now()` to 1 ms, so their p95 is coarse. The model's time is the whole minus the front end. Load is the worker's start-up: importing the runtime and the model from a local server, decoding and compiling them, and one warm-up run. WebAssembly memory is the runtime's linear memory after the runs, model included. The page's JS heap is Chromium only, over the DevTools protocol. Not measured: the worker's own JS heap. It holds the runtime as a 19.8 MB base64 module for as long as the worker lives, so the worker's real footprint is at least 36 MiB. A page has no way to read its process's total memory.
 

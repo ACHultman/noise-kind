@@ -7,23 +7,25 @@
  "candidates": {
   "minmax": {
    "bytes": 245952,
-   "val_macro_f1": 0.5644434092664683,
-   "window_top1_agreement_with_fp32": 0.9831417313238818
+   "val_macro_f1": 0.5745693917992717,
+   "window_top1_agreement_with_fp32": 0.9766015355242312
   },
   "percentile": {
    "bytes": 245952,
-   "val_macro_f1": 0.5613873942484956,
-   "window_top1_agreement_with_fp32": 0.984807247024414
+   "val_macro_f1": 0.5667303470498708,
+   "window_top1_agreement_with_fp32": 0.9800544339277735
   },
   "entropy": {
    "bytes": 245952,
-   "val_macro_f1": 0.5644434092664683,
-   "window_top1_agreement_with_fp32": 0.9831417313238818
+   "val_macro_f1": 0.5745693917992717,
+   "window_top1_agreement_with_fp32": 0.9766015355242312
   }
  },
  "chosen": "minmax",
  "int8": {
   "bytes": 245952,
+  "weights": "signed, 7-bit range (reduce_range), per channel",
+  "activations": "unsigned 8-bit",
   "ops": [
    "Add",
    "Conv",
